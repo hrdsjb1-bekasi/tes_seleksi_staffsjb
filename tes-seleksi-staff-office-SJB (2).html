@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tes Seleksi Staff Office — PT. Sampoerna Jaya Baja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1a2744;
+  --primary-light:#2d4080;
+  --accent:#2563eb;
+  --accent-hover:#1d4ed8;
+  --success:#059669;
+  --success-bg:#d1fae5;
+  --success-border:#6ee7b7;
+  --warning:#d97706;
+  --warning-bg:#fef3c7;
+  --warning-border:#fcd34d;
+  --danger:#dc2626;
+  --danger-bg:#fee2e2;
+  --danger-border:#fca5a5;
+  --bg:#f5f6fa;
+  --surface:#ffffff;
+  --surface2:#f8f9fc;
+  --border:#e2e5ed;
+  --border2:#cbd2e0;
+  --text:#1a2233;
+  --text2:#4b5675;
+  --text3:#8c95a8;
+  --radius:10px;
+  --radius-lg:14px;
+  --shadow:0 1px 4px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:15px;line-height:1.6}
+h1,h2,h3{font-family:'Sora',sans-serif}
+
+/* Layout */
+.page{max-width:740px;margin:0 auto;padding:1.5rem 1rem 4rem}
+
+/* Screens */
+.screen{display:none}
+.screen.active{display:block}
+
+/* Card */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+
+/* ======= INTRO SCREEN ======= */
+.intro-header{background:var(--primary);border-radius:var(--radius-lg);padding:2.5rem 2rem 2rem;margin-bottom:1.25rem;color:#fff;position:relative;overflow:hidden}
+.intro-header::before{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.05)}
+.intro-header::after{content:'';position:absolute;left:-40px;bottom:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.04)}
+.company-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:4px 12px;font-size:12px;font-weight:600;letter-spacing:.5px;margin-bottom:1rem;color:rgba(255,255,255,.9)}
+.intro-header h1{font-size:clamp(22px,4vw,28px);font-weight:700;line-height:1.25;margin-bottom:.5rem}
+.intro-header p{font-size:14px;color:rgba(255,255,255,.7);margin-bottom:1.5rem}
+.meta-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:100px;padding:5px 12px;font-size:13px;color:rgba(255,255,255,.9)}
+.pill svg{width:14px;height:14px;flex-shrink:0}
+
+/* Info grid */
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.25rem}
+@media(max-width:500px){.info-grid{grid-template-columns:repeat(2,1fr)}}
+.info-tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem .75rem;text-align:center;box-shadow:var(--shadow-sm)}
+.info-tile .num{font-size:24px;font-weight:700;font-family:'Sora',sans-serif;color:var(--accent);line-height:1}
+.info-tile .lbl{font-size:11.5px;color:var(--text3);margin-top:3px;font-weight:500}
+
+/* Instructions */
+.instructions{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.25rem;margin-bottom:1.25rem}
+.instructions h3{font-size:13px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.75rem}
+.instructions ol{padding-left:1.25rem;color:var(--text2);font-size:14px}
+.instructions ol li{margin-bottom:.4rem;line-height:1.5}
+
+/* Form */
+.form-section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;margin-bottom:1.25rem;box-shadow:var(--shadow-sm)}
+.form-section h3{font-size:14px;font-weight:600;color:var(--text);margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.form-row{grid-template-columns:1fr}}
+.fgroup{margin-bottom:12px}
+.fgroup label{display:block;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:5px}
+.fgroup input,.fgroup select{width:100%;border:1.5px solid var(--border);border-radius:var(--radius);padding:10px 13px;font-size:14.5px;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+.fgroup input:focus,.fgroup select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.fgroup input::placeholder{color:var(--text3)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 24px;border-radius:var(--radius);font-size:15px;font-weight:600;font-family:'Plus Jakarta Sans',sans-serif;cursor:pointer;border:none;transition:all .15s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:0 4px 14px rgba(37,99,235,.3)}
+.btn-primary:active{transform:translateY(0)}
+.btn-outline{background:#fff;color:var(--text);border:1.5px solid var(--border2)}
+.btn-outline:hover{background:var(--surface2)}
+.btn-full{width:100%}
+.btn-lg{padding:14px 28px;font-size:16px}
+
+.err-msg{color:var(--danger);font-size:13px;margin-top:8px;display:none;padding:8px 12px;background:var(--danger-bg);border-radius:8px;border:1px solid var(--danger-border)}
+
+/* ======= TEST SCREEN ======= */
+.test-topbar{position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);padding:.75rem 0;margin-bottom:1.5rem;box-shadow:var(--shadow-sm)}
+.topbar-inner{max-width:740px;margin:0 auto;padding:0 1rem;display:flex;align-items:center;gap:12px}
+.timer-wrap{display:flex;align-items:center;gap:8px;min-width:90px}
+.timer-icon{width:20px;height:20px;color:var(--text2);flex-shrink:0}
+.timer-display{font-family:'Sora',sans-serif;font-size:20px;font-weight:700;color:var(--primary);min-width:65px}
+.timer-display.danger{color:var(--danger)}
+.prog-wrap{flex:1}
+.prog-bar{height:6px;background:var(--bg);border-radius:3px;overflow:hidden;margin-bottom:3px}
+.prog-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .4s}
+.prog-text{font-size:11.5px;color:var(--text3);text-align:right}
+
+/* Question navigation dots */
+.q-nav-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1rem 1.1rem;margin-bottom:1.5rem}
+.q-nav-title{font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.7rem}
+.q-nav-grid{display:flex;flex-wrap:wrap;gap:5px}
+.qdot{width:29px;height:29px;border-radius:7px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:500;cursor:pointer;transition:all .12s;color:var(--text3);background:#fff}
+.qdot:hover{border-color:var(--accent);color:var(--accent)}
+.qdot.done{background:var(--success-bg);border-color:var(--success-border);color:var(--success)}
+.qdot.current{border-color:var(--accent);color:var(--accent);font-weight:700}
+.qdot.psych{border-color:#ddd6fe}
+.qdot.psych.done{background:#ede9fe;border-color:#c4b5fd;color:#7c3aed}
+
+/* Section divider */
+.section-head{display:flex;align-items:center;gap:12px;margin:0 0 1rem}
+.section-head-line{flex:1;height:1px;background:var(--border)}
+.section-head-label{font-size:12px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;white-space:nowrap;background:var(--bg);padding:0 10px}
+
+/* Question card */
+.q-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:.85rem;transition:border-color .2s,box-shadow .2s}
+.q-card.answered{border-color:var(--success-border);box-shadow:0 0 0 3px rgba(5,150,105,.06)}
+.q-meta{display:flex;align-items:center;gap:8px;margin-bottom:.6rem}
+.q-num-badge{font-size:11px;font-weight:700;color:var(--accent);background:#eff6ff;border:1px solid #bfdbfe;border-radius:5px;padding:2px 8px}
+.q-type-badge{font-size:11px;font-weight:600;color:var(--text3);background:var(--surface2);border:1px solid var(--border);border-radius:5px;padding:2px 8px}
+.q-text{font-size:15px;color:var(--text);line-height:1.65;margin-bottom:.9rem;font-weight:500}
+.option{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:var(--radius);border:1.5px solid var(--border);margin-bottom:6px;cursor:pointer;transition:all .13s;font-size:14px;color:var(--text2);line-height:1.5;user-select:none}
+.option:hover{border-color:var(--accent);background:#f0f5ff;color:var(--text)}
+.option.selected{border-color:var(--accent);background:#eff6ff;color:var(--accent)}
+.option-key{font-weight:700;font-size:13px;min-width:18px;flex-shrink:0;color:var(--text3);transition:color .13s}
+.option.selected .option-key{color:var(--accent)}
+.option-text{flex:1}
+
+/* Submit bar */
+.submit-bar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-top:1.5rem;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:var(--shadow)}
+.submit-info{font-size:13px;color:var(--text2)}
+.submit-info strong{color:var(--text)}
+
+/* ======= RESULT SCREEN ======= */
+.result-header{border-radius:var(--radius-lg);padding:2rem;margin-bottom:1.25rem;text-align:center}
+.result-header-pass{background:linear-gradient(135deg,#064e3b 0%,#065f46 100%);color:#fff}
+.result-header-consider{background:linear-gradient(135deg,#78350f 0%,#92400e 100%);color:#fff}
+.result-header-fail{background:linear-gradient(135deg,#7f1d1d 0%,#991b1b 100%);color:#fff}
+.verdict-icon{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:28px}
+.verdict-icon-pass{background:rgba(255,255,255,.15)}
+.verdict-icon-fail{background:rgba(255,255,255,.15)}
+.verdict-icon-consider{background:rgba(255,255,255,.15)}
+.verdict-status{font-size:13px;font-weight:600;opacity:.75;letter-spacing:1px;text-transform:uppercase;margin-bottom:.4rem}
+.verdict-label{font-size:clamp(20px,4vw,26px);font-weight:700;font-family:'Sora',sans-serif;margin-bottom:.75rem}
+.verdict-desc{font-size:14px;opacity:.8;line-height:1.6;max-width:480px;margin:0 auto}
+
+.score-hero{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;margin-bottom:1.25rem;box-shadow:var(--shadow-sm)}
+.score-big{font-size:64px;font-weight:700;font-family:'Sora',sans-serif;color:var(--primary);line-height:1}
+.score-lbl{font-size:13px;color:var(--text3);margin-top:4px}
+.score-bar-wrap{margin-top:1rem}
+.score-bar{height:10px;background:var(--bg);border-radius:5px;overflow:hidden}
+.score-bar-fill{height:100%;border-radius:5px;transition:width 1s ease}
+.score-bar-pass{background:var(--success)}
+.score-bar-consider{background:var(--warning)}
+.score-bar-fail{background:var(--danger)}
+
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:1.25rem}
+@media(max-width:400px){.stats-grid{grid-template-columns:1fr}}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;box-shadow:var(--shadow-sm)}
+.stat-num{font-size:22px;font-weight:700;font-family:'Sora',sans-serif;color:var(--primary)}
+.stat-lbl{font-size:12px;color:var(--text3);margin-top:2px;font-weight:500}
+
+.email-status-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1.25rem;text-align:center}
+.email-status-box .est-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:.5rem}
+.email-status-box .est-body{font-size:13px;color:var(--text2);line-height:1.6}
+.email-link{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:600;text-decoration:none;font-size:14px;margin-top:.75rem;padding:8px 16px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px}
+.email-link:hover{background:#dbeafe}
+
+.print-btn-wrap{display:flex;gap:10px;margin-top:1.25rem}
+
+/* Loader spinner */
+@keyframes spin{to{transform:rotate(360deg)}}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+
+/* Disclaimer */
+.disclaimer{text-align:center;font-size:12px;color:var(--text3);margin-top:2rem;padding:1rem;border-top:1px solid var(--border)}
+
+/* Print styles */
+@media print{
+  .test-topbar,.q-nav-wrap,.print-btn-wrap,.email-status-box{display:none!important}
+  .page{padding:0}
+  body{background:#fff}
+}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.screen.active{animation:fadeUp .3s ease}
+</style>
+</head>
+<body>
+
+<div class="page">
+
+<!-- ============ INTRO SCREEN ============ -->
+<div id="screen-intro" class="screen active">
+  <div class="intro-header">
+    <div style="margin-bottom:1.25rem;display:flex;align-items:center;gap:14px"><img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAHzAwwDASIAAhEBAxEB/8QAHQABAQACAwEBAQAAAAAAAAAAAAECBwUGCAQDCf/EAFkQAAEDAwEEBAgKAg4HBgcAAAABAgMEBREGBxIhMSJBUWEIExQycYGRsRUjNkJSYnShwdFysiQzN0NTVHOCkpOiwuHwFxgmNVVW0hZEY2SDlCV1hKOz4vH/xAAcAQEAAQUBAQAAAAAAAAAAAAAABgECBAUHAwj/xAA9EQABBAACBwQIBQMEAwEAAAAAAQIDBAURBhITITFRcSIyQWEUNIGRobHB0RUzNULhI1LwB0NTchYlYvH/2gAMAwEAAhEDEQA/APGQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABWtVy4aiqq9SIAQHN2zSl/uKNdT22ZGO5Oem6i8cdZ2a3bMK+REdXV0MPa2NFcqfgZsGHWp+4xTX2MVp1/zJE+fyNfA3Jb9nFgp0RahaiqcmfOfutX1JxOcotNafpF+JtdMi8suYjv1jaRaN2Hd9yNNRNpVUb3Gq40JFTVEv7VBK/8ARYqnYLBoPV9+qmU1psFZUyvTKNa1E4dvE3fFDDFGjYomMTsa1EO/7C0zrpn2Z554ng3oNKWzr5q1FVPM86OkjrlpkCMyRy5cTQ1L4Ou1idEVdPRRIv8ACVkSf3jk6fwYNqEuPGQ2qH9Krz7kU90A5G7Si2vdRPcv3Ohph8fM8Rf6q+0bGfLLFns8pf8A9B8dd4MW1GnaqxU1sqsdUVWiL/aRD3SC1uk9zknuLvw+Pmfz7qNgG1mHOdKSPx9CoiX+8cBc9lm0W2oq1ejbw1E5qymV6e1uT+kYwh7s0qsfuYnxPNcOZ4OP5aVttuNE9WVlBVUzk5pLE5q/eh8p/U6oo6SparailhmavNHsRyfedbvWzfQd5R3wjpK0TqvNyUrGu9qIimZHpYz/AHI1T2nm7DneDj+aoPdOo/Bj2a3NHOoYa+0SLy8mnVzU9T8mrtT+CVfIEfLp3UlJWNTzY6qJY3ejeblPcbSDSClL+7Lqh4PpTN8DzODu+sNk+0HSm8+7aarUgb+/wM8bHjty3OPXg6S5qtcrXIqKnNFQ20crJU1mKip5GKrVbxQgAPQoAAAAAAAAAAAAAAAAAAAVrVcuGoqqvUhzNr0rfrirfJ7dLuu5Oem4ntU9I4ZJVyY1V6HlLNHEmcjkRPM4UGwrdswrXojq+vih4cWxpvKnp/yp2Kh2c6fgRFnWpqXIvHeejU+42kOBXJOLcuqmnn0joRcHa3RDTZmyGV/mRPd6Gqpvuj0zYKRUWG00yY63N3v1jlIYKaFu7DTxMT6rUQ2EejMi996IayXS6NPy41XquX3PP0FjvE+PE2yrfnliJT6maU1E7laKr1swb8zjqJvKZbdGYP3PX4GG7S2de7GnvU0ZHojU0nK2Pb+k5E/E/X/sFqfGfg9P6xv5m7S570PT/wAbq/3O/wA9h4rpXb8Gt9y/c0ZJonUzOdsevocn5nzS6U1FH51pqfU3Jvv1mWe8tXRquvBy/D7F7dLbKcWN+P3PO1TZ7rTJme3VUadrolPjcx7Vw5jm+lD0mqdqHz1FDRVGfH0cEmeSOjRfeY8mjKfsk+BlR6XL++L3L/B5yBvmt0jpuqyr7XCxy81ZlvH0Ipwdfszs02fI6qpp3fWw9Pw95gS6O2m9zJxsIdKqb++it9mfyNRA7zctml5gy6knp6pqdW9uL951i52K723jWW+eNvU/dy1fWnA1k9GxB+YxUNzXxCrY/KeinGgAxDMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKiKq4Tip2XTmirzeN2TxXktOv75LwyncnNT2hgkndqxtzU8Z7MVduvK5ETzOsnMWTTN6vCotHQyLGq48Y5N1vtU2rYNBWO2bsk0a1s6JxdLxai9yfmdpYxGojY2o1qcEROGCR1dG3L2rDsk5IRS7pW1OzWbn5rw9xruy7MadjUkutasq/Qh4Nz6V4/cdxtmn7JbERKS3wsenz1bvL7VOTwOBIa2G1q6ZxtyUi9rFbVpf6j1y5JuQbod7SYGDMNeAXAwXFpe075sH+XbPszzoSczv2wb5dJ9mf+BoNJ/0ifopusA/UIuqHoEAHzGd5AAAAAAAAAAAAIqIqYVEVDqmrdnGh9VRPZe9N0FQ9yY8c2JGSp6Htwv3nbAXxSvidrMXVLXMa7vHlnXvgnQuWSp0ZfliVcq2kr0ynoR6cU9aL6Tz/rzZrrTREyt1DY6mnhzhKhib8Lv56cPbg/pMflVU8FVA+CphjmiemHMkajmuTsVFJDU0lsxKiS9pPiYclCN/d3H8rwe6tpPg3aG1M19TZonaeuDsqjqVEWJy/Wj5f0cHlvadsY1xoOSSautzq62tXo11Iivjx9ZObPX7SVUsZq211WuydyU101SSLim41yADamMAAAACoiquERVVeoAgO1ad0LertuyvjSkp14+MlTiqdyczY1g0PY7UjZHw+Vzt478qb2P5vI21PBbNnflknNTS3seqVN2es7khqizaYvd13XUtDIkbuUknRb7V5nebHsxp2NSS7Vb5XfwcPRb63L+RsNrUYiI1qIickQq4UktXAK0W9/aXz4e4iVvSa3Nuj7CeXH3nGWqwWa2IiUluhjenzlbl3tU5PKtGRzNxHGyNNViZGglmfK7WeuajOeZBgYPU8wC4GAUIC4GACAuBgAgLgYAIC4GACAYBaVMuRHYcmHMRUXmikL0hlmVRcjgrto/T9zys1FHFKq5V8Sbi/dwOk3vZlVxqr7RVNqG8/FyYa70IvX9xtPgOBgWcKq2EzezJeaG0qYzcqr2Xqqcl3oedrpabja5fF19HLAvUrm8F9C9Z8R6RqqaCpiWKphjljcnFr2oqKdM1Bs4ttYjpbXItHL9FcrGv4oRy3o7LH2oV1k+JKaWlUMnZsN1V5pvT7/M1CDmL/pq72R6pW0rvF5wkrOk1fX1HDkekifE7VemSkoimjmbrxrmnkAAWHoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD9qOmqKyoZT0sL5ZXrhrWplVKoiquSFFVETNT8TndNaVu19ejqaHxdOi4dPJwan5nddIbOookZWXtUlkyitp2+an6S9foQ2FGyOKNsULGxsamEa1MIiEkw/R98nbsbk5eJFMT0mZF/Tq9pefh/J1vTWiLPZ2tkkjSsqk4+NkRMJ6Gry9KnZvN5cQiKpeCEsgrx126sbciFWbUth2tK7WUxBeiOiepjEBeiOiXFCAvRHRAIEL0R0QAnM79sG+XSfZn/gdCb5x37YN8u//AKZ/4Ef0n/SJ+im6wD9Ri6oegAAfMh3kAAAAAAAAAAAAAAAAAAEe1r2qx7Uc1UwqKmUUoANNbWvB50frNH11qjZYLs5FXx1PGiRyL9eNMJ60wvpPIW03ZnqzZ9cVp77QO8mc7ENZCiugl9Dupe5cKf0iPluluoLpQS0Fyo4KqlmarZI5WI9rk70U32HY/PVXUeus3l4+8wp6TJO03cfy0B6E8InYdQ6cvMFZo+aNlNVZV9BLL04V7W547vcvFDq2lNndJRObU3hyVUyLlsSJ0E/P0HTMKrSYoxHwpki+K7siKYjidfD82yOzdyTep0TTGkrrfXo+GLxNNnDppOCertNp6b0bZ7IjZEh8pqk4+Olai49CLwOxRtZGxGRNRrGphERMIhlyJzSwevU3953MgWI49ZudlF1W8k+qmJkTojom2NEQF6I6JcUIC9EdEAgL0R0QCAvRHRAIC9EdEAgL0R0QCAvRHRAIC9EdEAgL0R0QCAvRHRAIC9EdEAgL0R0ShUwfGyWN0czGyMcmFa5Mop0jVOzuird6otO7RzLlVZxWNy9iJzT08u473wUYVDGs04bLdSVuZl1L89R+tE7JfgedrxabhaKlYK+mfC7qVU6LvQvWfCejbnQUVypHUtfTNnjX6Scl7UU1fq/Z7U0SPq7PvVMCZV0XN7E7u1CIX8Blg7UXaT4oTrDdI4bOTJuy74L9joQK5Faqo5FRU5opDQElAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB3XQmiKi8OZXXBqw0KLlEVcOk9HYn+UPetWksvSONM1Ma1biqRrJKuSHC6W01cdQVSR0se7Ci9OZ3BrUNyaY03b9P06MpIkfMqYkmcmXO/BE7jkaOlp6SnbTUkLYomJhGt4Ih++PaTnDsJip9pe07n9jneK45NeXUTss5c+piBkZNwaIAZGQAC5GQUIC5GQCAuRkAgLkZAKzzjv2wX5du+yvOgt85DYGwT5cr9mf+BH9Kf0if/qbrR/9Ri6ob+AB8yHeQAAAAAAAAAAAAAAAAAAAflUTR00D5p5GQwsTL3vXCIhc1jnO1WpmpRzmxt1nH69Weo1ptE2mU1p37dYlSqrkdh8373F+anWtpW0qa5SSWqxPdDQ8pKhFw+T0die81imW8DrWimgnCzfTo37/AGOcaQ6XZZ16a9V+x+9wraq4VslZXTvnnkdl8j1yqnzrxJzHE63HGyJmoxMkOcvkdIuu5d4BcjJ6HkQFyMgEBcjIBAXIyAQFyMgEBcjIBAXIyAQFyMgEBcjIBAXIyAQFyMgEBcjIBAXIyAQFyMgEBcjIBTHGRkZLS46prPRFFemuqqTdpq3iu/ybJ3L395qG72yttVY6lroHRSJyzycnai9aHoxMt4nG6gslvvtGtNXQouM7j04OavanuwaTEsEjsoskfZf8FJJhOkEtXKObtM+KHnkHPat0xXafqsStWSmcvxcyJwXuXsU4EhEsL4Xqx6ZKh0CGeOdiSRrmigAHmeoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAANkbONF+M8XeLvD8X50EDvnde85Ozu6zKqVJLUmpGn8GHevRUolkkXonM/PZ7odanxd0vMatgyiwwKnF/evYnvNpMY1MNYiNaiYRETgiDmmOQTmdBo0YqcerHx5nMsRxGa9Ir5Fyy4JyKYgGaa0AAAAAAAAAAAAAAAAAAyTmhsDYIn+3D/ssn4Gv2mwdgny2f8AZX+9CP6VfpM//U3ej36jF1N+gA+ZDvAAAAAAAAAAAAAAAAAPwr6umoaSSqq5mQwRJl73ryL443SPRjEzVSx8jY26zuAuNXTUNHJV1czIII0y9714IaA2la8q9S1D6KjV8FrY/osTnL3r+R+O0vW9TqisWnp3Ojtcbvi4+XjO9TpuVReJ2/RDQ1lFiWrSZyeCcjlWkmlD7Tlgrrkz5kIAdJIKAACgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB+NdR09bSvpKqJssL0wrV4oac15o+p0/OtRBvTUEi9F/NWdzvzN1NTe9JhUQw1ED6epibJE9N1zXJlFQ1uIYbHcbkvHwXkbfC8VloSZt3t8U59PM82A7br7SE1inWrpUdJb5HcF5rGq9S93YvWdSOf2K8leRY5EyVDplazHajSWJc0UAA8TIAAAAAAAAAAAAAAAAAAAAAAAAAB2/ZzpV18rPK6tjkoIHcerxrvoovZ2ntXrvsSJGxN6nhZsx1ollkXJEOR2a6OWtey73OJUpmrmGNyfti9qp2e82siqjdxOCIIUZFGkUbUa1qYa1E4Ihelk6HQox04tRvHxU5biWIyX5le/gnBORHEGBgzTXAFwMFxQgLgYAIC4GACAuBgAgLgYAIC4GACAuBgAvUbD2B/LaT7K/3tNdLyNi7A/lrJ9lf72kd0r/SZ+hu9HP1KHqb7AB8zHeAAAAAAAAAAAAAAMlybyi7u0YTyxQxPlme1jGJlyqvBEPP+1TW0upK51BQq5lrgfw4/tzk+evccvtl1v5bM/T1qmd5NG79lSMXHjF+gncatXu5HZtB9E0gYl60naXgnlzOX6V6RrK5atdd3iv0DsdRiMDB1E58AXAwXFCAuBgAgLgYAIC4GACAuBgAgLgYAIC4GACAuBgAgLgYAIC4GACAuBgAgLgYAIC4GACAuBgAgLgYAIC4GACAuBgAgLgYAIC4GACAuBgA/Orp4qulkpp2NkikarXIqZTBpLXml5tPXDejRX0MyqsL+ePqr3m88OXih8d2t1LdqGSirImyxPTjxTgvaipyNXieHMux5J3k4G5wjFX0Jc/2LxT6nnMHL6rsVTYLq+knRVjVcxSdT2/n2nEHPpY3RPVj0yVDp0UrJmI9i5ooABYegAAAAAAAAAAAAAAAAAAAM4o3yytijarnvVEaidahEzCrkclpay1N+u0dFAjkavGV6NyjG9am+bTRU1roI6Clj3I4k3Ux19q5OH0Fp1mn7S1siItZNh0y+nkiHYeak+wfDkqRazu+vHy8jmmPYqt2XUYvYbw815mIANwaAAAuKAAAAAAAAAAAAAAAAAAAAAD5psbYD8tJfsr/ehrn5psbYD8tJfsr/AHoRzSz9In6G80d/U4epvoAHzOd3AAAAAAAAAAAABr3bFrL4Bt3wVQSIlwq2Ll6fvTOtfSp2vWF9pdOWKe5VSt6HCFn039SHmO8XKputznuNW9z553q9+fd6DoWgujPp83pUyf02r71IZpZj3ocXo8XfX4J/J8iq5y7yuVVXmqkQhcnd2o1NyHIVVXLmpAAXFoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAMgDhdY2CDUVpdTPVrKiNVWGVep35KaIrKeakqpKaojWOWNytc1U5KekfnHQdq2mErKVb1Qxqs8KfHNROL2InP0p7iO47hqTx7ePvJx80JZo5i2wk9GkXsrw8l/k1MACEk/AAAAAAAAAAAAAAAAAABsbZLpzxknw7WR9Bi4pmuTg5et3o6jpWm7VNebxBQQ8N92Xu6mNTmqm/6ClioaKKkgZuRxNRrU60whIcAobaXbO4N4df4IxpLiXo8WwZ3ncfJP5P1AyMk3OeAFyMgoQFyMgEBcjIBAXIyAQFyMgEBcjIBAXIyAQFyMgEBcjIBDZHg/p/tnP8AZV96GtzY/g//ACxqfsq+9COaWfpE/Q3ujn6nD1N8gA+ZzuwAAAAAAAAADlaiOcrsIgOg7Z9TfAtg+DaV+K6uRWZT5kfWv4GwwrD5cRtMrRpvX4GDiF2OlXfM/ghrba3qr/tDf1gpnuW30arHD/4i9bzpHWXezz6ibx9N4Xh8WH1WV4uCIcHv3JLk7pn8VMQMjJsDDALkZBQgLkZAIC5GQCAuRkAgLkZAIC5GQCAuRkAgLkZAIC5GQCAuRkAgLkZAIC5GQCAuRkAgLkZAIC5GQCAuRkAgLkZAIC5GQCAuRkAgLkZAIC5GQCAuRkAmS8FaqPRHMVMKikyXmWlxpDaJp/4Dvblga7yOoVXxKqcu1p1g3/rGzR32xTUatTxrU34XdaOROHtNBzxSQTPhlYrJGOVrmrzRUIDjND0WbNvddw+qHTcBxL0yvk/vN3L9FMAAac3gAAAAAAAAAAAAAOW0laX3q/U1C1F3HO3pVT5rE4qpfHG6R6MbxU85ZGxMV7uCbzZGySxpQ2p1znYqT1SdDPVHnh7VT3HeU4GEcbIYmRRNRrGNRrUTqRDLHDJ0upXbWhbE3wOS3rjrc7pXeIwMEBlGEXAwQAFwMEABcDBAAXAwQAFwMEABcDBAAXAwQAFwMEABcDBAAZdRsfwfflfUfZV97TW/UbI8H35XVP2Rf1kI5pZ+kz9De6N/qcXU3uAD5nO7AAAAAAAAAH51U0VNTyTzPRkcTFe9exEPL+uL7NqLUlVcXqqR53IWfQYnI23t21D8H2KOy0z8VFevxmOaRpz9poleZ2j/AE5wbYwrekTeu5Ohy3TbFdpKlRnBN69RgYIDqZz4uBggALgYIAC4GCAAuBggALgYIAC4GCAAuBggALgYIAC4GCAAuBggALgYIAC4GCAAuBggALgYIAC4GCAAuBggALgYIAC4GCAAuBggALgYIAC4GCAAuBggALgYIAC4GCAAywam2vWNaWvZeII8Qz9CVU5I9E5+tPd3m2EPg1FbYrzZqi3ytT4xioxV+a7mimuxOoluurPFOBtMIvLSspIvDgvQ88A/WrglpamSmmarJI3K1yL1Kh+RzlUVFyU6sioqZoAAUKgAAAAAAAAA21ses/ktplu0rVSSqVGxfoIv58fUautdHLcLjT0ULd6SaRGInpU9EUFMyjo4aOJN1kUaNb6ETBItHam0mWZeDfmRXSm4scCQN4u49E/k/YGO6ME0OfGQMcDABkDHAwAZAxwMAGQMcDABkDHAwAZAxwMAGQMcDABkDHAwAZAxwMAGQMcDBUGXUbI8H35WVX2RfehrbqNk+D38rKv7IvvQjel36PP0N7o3+pxdTewAPmk7sAAAAAADF7msYr38ERMqq9RkdO2v3z4G0ZUNjfiorF8nj9fP7smbhtJ163HA39yohh3rKVaz5l8ENJbQL6t/1ZWV+9mFrvFwp2MbwT8zr68VMcF5H1HTqx1IGRR8ETI4FasPsTOldxUoMcDBkmKZAxwMAGQMcDABkDHAwAZAxwMAGQMcDABkDHAwAZAxwMAGQMcDABkDHAwAZAxwMAGQMcDABkDHAwAZAxwMAGQMcDABkDHAwAZAxwMAGQMcDABkDHAwAZAxwMAGQMcDABkDHAwAZAxwMAGQMcDABkDHAwAZAxwXpFSpqXbFZ/JLxHdIm/F1aYf3Pbw+9PxOhm+teWz4W0xVU7Wb0rG+MiTOcK3GE9nA0KvBcKQPHquxtK9ODt/t8Tpejl30iojF4s3ezw/zyAANIb8AAAAAAAAA73sctflN6luUiZZSt3W/pORfwRTbjly7J1XZdb20OlKeRyYkqVWZ3r4J9x2nrOh4PX2FRqeK7zl2O2lsXnqnBu73EABtTSgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAF6jZXg9/Kut+xr+u01t1GyPB646rrcfxT++hGdL1/wDTzdDfaNfqcXU3sDNkUsr8RsV69yH1xWqvk5QKnp4HzjHVmk7rFX2HcXSsbxU+EHJfAld9BvtMX2Wvb+9tX0Ke/wCGW/8AjUs9Jj5nHg+iWiq4uL4HonbjJ+GDGfBLF30y9h6Nka7gQ0Nt7vHlup4bZGvxdFH007Xr/hg3nVzxUtJNUyrhkbFeq+hMnlS9Vz7nd6uvlXL6iZ8i+tTov+m2G7e66y79qbuqkI04u7Ks2FP3L8EPgAB285OAAXFAAAAAAAAAAAAAAAAAAAAAAAAAAAAZYcTokBcZdEi4P0hhlnlbDBFJNI9cIxjFVV9R2m17N9cXFqOp9NVrGr1zs8V+vg8JbMUXfdke8daWX8tqqdST0hc9pseLYnr6RuVt9PH+lOhlLsR17GmUoKWT0VKGP+JVc/zEMj8Lt8dmvuNbZHA7hdNmeubexXzaarJGJzdAiSfcnE6pU089NO+GpglglZ58cjFRzfSnUZDLMUncVF9p4PqzR99iofjxBcEPcxwAAWgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAFXpL6TQ2vLW206oq6WNMROd4yPua7jj1cvUb5VMcjXG2yga6KiubG8WqsL1+9Px9Zosfr7WrreLd/sJJozaWG5qLwcmXtTehrAAEEOjgAAAAAA/e3U7quvgpmplZZGs9qn4HadltElZrCmV6ZZAiyr6U4J96oZFWFZ52Rp4qiGPbnSCB8q+CKpuqCJlPTxwRJusjajWp2IiYMjLsMcnTkTJMjjyrmuYBcjJcWkBcjIBAXIyAQFyMgEBcjIBAXIyAQFyMgEBcjIBAXIyAQy+aY5AKlx2FaiLz5n12W2V93ucVttlK+pqplw2Nqf54HpLZXsatljhjuOomMr7k7j4tyZii7sdamtvYnFUb2uPI2uH4TNefk3hzNPaG2Uao1THHUshW30L+PlE6ecnajOanoHZzsssOj0dURvnrK6SPckmldhHehqeah35jWtRERGo1OSIZfNIVexSW6itf3eRPMPwWCkqOTe7mSOKONuGNa1O5D9N0hTWNa1vA3PEYMcGQLgY7p81RQ0s6fGwscvbjifWQ8ZIWSJk9MyqOVOB0LaPpSuuOlbhR2KSNtVUR7jWyuwnfhfQeT9SWK6afr3UN4opqOdPNSROD07UXrPdbkXtOG1Rpu0ajoHUV2ooqiNU4KreLV7UXqNrgduPCVVkbNymjxvCnYjk7W3oeG8kRuTZe1fZPctJPkuFu362z899E6cHc/wCr3mtXcEOgVrUdlmtGu45zaqyVn7ORMlMQXIyZJikBcjIBAXIyAQFyMgEBcjIBAZAAxBkY5AALkZAIBkAqOJcZ5FaiucjGNy5y4RO03dsm2LS1/i7tqyJ8NOuHRUSLhXd7+xPqmJcuxVGa0imdSoS3H6saGstGaM1Bq6o8XZaB8kbVw+ofwjZ6/wAOJvPROwWzUMbZ9SVMlyqP4KP4uJPxU2/bKCjttG2koaaKngjTDI424RD62twnAhd3HLE+5m5PiTqjo7Xr75O0vwOJsunLLZYkjtlspaVqJj4uJEVfWcqjWp1GQNO5znb1U3zI2MTJqEwMGQKHoYKidhxt6sFovMPirnbqarZ2Sxo45T1gqjnIuaHm+Nr0yVDTWtdg+n7jFJNYJpLXVc0avTiX+bzT1GjNbaC1FpGRfhaid5NnCVMXGNfX1es9rKnA+evo6aupn01XBFPFImHse3KKht6eNWK65O3oaO/o9XspnH2VPBOSG/NrOxTxbZLxo9mETKy0PP1s/I0RKx8Ur4pY3RyMcqPYqYVF7CZUrsNxmsxSC3sOmpP1XofkC5GTONcQFyMgEBcjIBAXIyAQFyMgEBcjIBAXIyAQFyMgEBcjIBAXIyAQ4XXdB5dpWtgRMuSJZGp3t6Rzhi9qPY5jkyiphUPGaNskasd4nvXmdBK2RvguZ5qB9t8pHUF4q6NycYZnM9SLwPiOXuarXK1fA7Ex6Pajk4KAAWlwAAANmbFKPo19erVzlsTVx61/D2GszdWyWl8Ro6ORUws8rpM+vdT3G70fi2lxF5Iq/T6mg0lm2dFU/uVE+v0O2O4qTAdwBOzmhcDBAXFC4GCAAuBggALgYIAC4GCAAuBggALgYIAC4GCAAuBggALu8T77Faa+9XantlsgWepmXDGp7/QfCxrnrhG7zupO09V7BtnzdMWVl1r4m/C1a3L97nCzqYn4msxTEEqR5+PgbfCcMdem1fBOJy+yrZ7btE2xqo1s9znYnlFSqcV+qnYh33rIiA57LM+Z6veu86bXrx140jjTJEMgAWHuQpg5zU5qcZcdQ2S3ritutHTr1pJO1pVrXO4Hm6Rje8pynHuHHuOvQ600nK/cj1FbHL2JUsOYpq2lqo0kpaiKZn0o3IqFyse3ihRk8b+DkPrBjvk8Y0sL9dpmAi55AFx89TFFPE+GViPje1WuaqZRUPM23LZathkff7DC9bW92Z4E4+TqvWn1fcen8H4VdLDU00lNURtkilarHtdyVF5mZRuyVJNdprMTw6O9Fqu4+C8jwRy5E5nfdtGhn6N1I7yVqra6tVkpnL8ztZ6jofWdEr2WWIkkZ4nMLVd9aRY38UJgYIDIMYuBggAGAACpkiLyCtchsHZxstuWuLTNcaO50tK2KXxStlYqry7jtP8Aq7X1Vx8P29f/AEnmtlxarC/Uc7ebOHB7kzEkY3cppXDhhxuz/V3vv/H7f/VPH+rvff8Aj9v/AKp5Z+NU/wC89fwK/wD8ZpPlwUx9JuuTweb8xiyLqC38E6onmlpG7rlb38zJrXoLOezXMxLWHz1ctqmWZiMAGYYQRpluuVzWMTeVV4InWYomTdXg57PmXaoTVN2i3qWnf+xI3pwkkT5/eiGHdttqRLI4zqFOS5MkbTs2wzZU23wQah1HTMfXO6dNTu4pAnUq/XN4txu8DBrURMFVURvE53atSWpNo9Tp9KlFTj1GGZD5/LqT+Mwf1iF8tpP41D/TQ8dR3Iydo3+4+gHzeW0n8ah/rEHltJ/Gof6xBqOG1afRnuGe4+fy2k/jUP8AWIPLaP8AjMP9Yg1HchtG8z6Cn4sqIZPMmY/9FyKfpvJ1LkpkqF2u1xkDHeMslC4i95pvbhssjv8ADNfrHF4u7MTekjbyqE/6jcgx0cHtVsyVpNpGpi26kdqPZvPAUjHxvfFKxzJGLhyK3CovYfmb68I/Z74tXavtECYVf2fGxv8A9zHvNDqdFpXW3IUkacuxCk+lMsbiYGCAzTXlwMEABcDBAAXAwQAFwMEABcDBAAXAwQAFwMEABcDBAAZGKguQVNL7WqZINYSyIiIk8bZOCdfJfcdRNkbbqXFTb61E85rol9S5T3qa3Ob4rHs7kieefv3nVcEl2tCJ3ll7twABrzagAAA39ouFafSlsj4cKdruPaqK40HG3fka1OtUQ9HW+FKe208Cco42s9iYJPowzOV7+SEQ0ukyijZzVT9zEyMSYkEAABQAAAAAAAAAAAAAAAAAAAAAqFIhURVciI3K5LVXVLm8TaXg6aOTUGqVu1ZFv0Ftcj8L5sk3Unq5nqtvBqHTNjmnG6b0JQUT2YqJWePqO97+P3cjuiKc6xW4tqwq+CbkOpYNSbVrIniu9TIAGuNuTmh17W+rLVpGzuuN1m3UThHGnnyr2IhzNZURUtJJUzSNjjiYr3ucvBETmp4z2pauqtZaomuD3vSkjVY6WNfmx/4mzwvDluyb+CcTTYziiUYt3eXgc3rva7qfUkskNLUutdAq4SGBcPcne811LI6WRXyPdI9fnPXKkXCrxPrtdruF1qPJrZRVFZN9CKNXqTqOvDWZk1ERDnUtqe0/NyqqnycDkLFe7vZapKm13Oqo5E64pFRq+lOs5Sq0FrOni8bNpi5sa3r8Qq+469NFJTyLHPG+ORnNjkwqFzXwTJqpkpbqTw78lQ2NfNsWqLtpN1kqXtjqXvTNbCvi3qxOrCdfeh0v/tJqDP8Av+5/+7f+ZxSonUG+cWxUYI25NZlmXy37Eq6znrme29m12bfdEWm57+++WmZ4xevfTg770U7GaZ8FS7+VaOrLS5elRVKqxPqP4+/eNzJzOd3ItjYdGdPw2bb1WP8AIyDgDGM46ntP0rTau0nU2qZPjt3xlO/rZInJTxhVwS0tVNTTsVk0L1Y9F6lTge+HNR2FPLPhMaZZaNZsvFLHuU9zbvP4cEmbwX2phSS6P3VY9YF4KRHSigj40sN4pxNTAriEzIGAACgMjEAqemPBYnhj0TXI+RjHLXOXCqidTTcsT2ubvNci954Hjnni6Mc0rG9jHqiG/wDwULvcKpt6ttVUyzQU6RyRpIqruKu8i4/okOxnCVbr2Ud7Cc4FjSP1Kqt9pv0xXzeJTgtd101u0ddq+nfuSw0kj2KnUu7wUjLGa6ozmS2V+oxX8jkaupp2Qva+aNHbq81PCE37c5PrKfrUXCvqZnzT11VNM92XOfIqqqnzvVVUnuFYYtFFXPPM5tjOLJiComrllmYgBvnG6NEc7oiwTam1TQ2SBF/ZEnxip8xic1Pa1kt1LarZT2+jjbFBBGkcbETk1DS3gqadZBa63Us0fxlU/wARAq/QavH+17jezCB49dWafZpwQ6No3RSCvtV4qZHG6i/3FX/Z5PcpyJ89ZTMqqSWnk82VjmLjsU0jFyVFJBK3WYqHgtJZV/fX/wBILNKn767+kemKnYDpN0KshrLix+OivjUXH3HnjV9nfp/Ulwsr3+MWllWPxmOaHQKN+ta7DOKHM8Qw61U7cnBTjfHS/wAK7+kXxsv8K/2n5JzOZ0dYpNTalo7JDOynkqXORJHJvInRVeRsZEjY1XO8DWRrJI5GNU4vx0v8K72jx0v8K72m6/8AV2u//MdH/wC3d/1H5y+DvfWNzFqCgevY+Fyfma38Xof3G1/BsR/tU02ypqo1zHVTsX6kiodgse0DWNmezyLUNc5jP3qaTxjPY7JyOtNl2rNKU61ldSw1NEzzp6V6vRvpTCKh0d2MmXH6NbZmmSoYUiWqj8n5op6L2a7cYa6pjtuqYY6WR6oxlWx2I1X6yfN9JvCJzZGI9qorXcUVOs8DNdjKKh6X8GTV812sNRYK6Rzqi37qwq5c70Tur+avD1oRnGcIZA3bQ+0leA41JM/YTexTdAMW+aZEaJgfHcqOGtoZaOoYkkUrFY9F60U8ZbTNLy6Q1fV2peNNnxlK7tjXl7OR7XchpjwodL+X6Xhv9LEiz25/xvfE7h9y49W8bnA7q159VV3KR3SKglivtE4oeZgVyEJ+c3AABQAAAAAAAAAAAAAAAAAAAAAAAA6VtkgSTTMcqJxiqEXPdhU/I0+b02kw+O0TX5TO41r07ukhosg2kTNW0juaIdG0Wk1qSt5OX6AAGgJKAAAfVaIlnu1JCnFXzsb7XIejGcjz5pNN7U9sT/zUf6yHoTqJhoy3+nIvmhBdL3f1Im+SmIMgSYh+ZiDIAZmIMgBmYgyAGZiDIAZmIMgBmYgyAGZiDIAZmIMgBmYna9lVo+HtoNnt7m70azpJJ+gzpL9yHVvmG3/BWofKNdVdY9OFLRru+l6ohhYlJsar3eRsMLhSa3GzzPTzEw3g3GEM2hoObHWk3AAAGv8Ab/WyUOy66rFwWVqRL6HLxPH6LhVyewtvdvluGzC7MhRXviYk+E7GLlfuPHqplcE00b1fR3c8yAaVa3pDc+GRObj0H4K94sUFtrbS+SGG6Pn8Z0uCysxwx6OPDvPPi8FMo5XRSNkjc9j2rlHsdhUX0m3v0ktwrGq5Gkw64tOZJUTM999FTqOvNAae1hSvjuFK1lTu/F1UTcPZ+Z520hti1fYVZFLUpdKRP3qq4ux3P5m5tHbbdJ3pGQ17n2irXhuT8Y1XuenD24IbNhlyk7WZ70JzDjFG8zVk3LyU8/bSNEXPRV48jrV8bSy5WnqUbwkT8F7jqqJhT2jrfTtq1xpKe3rJDMkrfGU8zVRfFv6nIqGstH7AKaF7JtTXFandXPiKfoovpdz9hu6ePsSHOx30NBd0elWfKtvap1fwXLlJTa4qaJGvdFV0y5VE4IrFRU/vHqBEw3gcZp7T9osNKlNabfBSRJ1Rswq+les5YjGI2m2p9oiZEtwuk+lX2TlzKADCNmQ1b4Stl+FdnM9ZG3M1ulbOn6HJffn1G0es4rVtE24aZudE5MpPSSR49LVParKsU7Hp4KYl2FJq72L4oeFebghlKx0cisXmxcEOoJwORO3LkYgyALczEIZADMi8zevgif701D/JQe95otDengif701D/JQe95qsb9ScbnAPXmHopeR1ral+55fvsMn6p2VeR1raj+55fvsMv6pA6/5rOp0i1+Q/ovyPE3znekil+c70jqOpJ3Tj7u8RDKJj3yMY1uVeuEwY9Z2DZ3RfCOu7NRqm8klbHvJ3IufwPOaTUjc/kesEe0lazmev9n9mjsGjrXaY0RPEU7Ef3vXi9fW5VOwoYMaiNRvYZpyOWvVXPV3M6/DGkcaMTwKACh6mLjxjtp/dRv8A9p/utPZ68jxhtq/dSv32n8Gkh0c9Yd0IrpZ6u3qdQO6bDf3U7L/Ku/VU6T1Hc9iMjItqFnfI9jGpI7KuXCea4ll5F9Gf0IXh+6wxfM9mID40ulv/AI9Tf1zT8pr5aIG7090ook+vO1PxOaaj+R1lJmZd4+msgjqKWWGZrXxyMVr2r1op4d1hRw2/VV1oKbdSGnq5I2InUiLwPSu0XbDp+y2+WCz1UdzuLm7sbIlyxq9rnHlqsmmqauWpnf4yaV6ve/tVSWaOV5o0c96ZIpCdJ7cEytaxc1Q/JG5U3F4KUMztb3GZn7Uyhw/0q9Me5TUUEMs0rIoWOllkXDI2JlXr2HrLYPop+ktLK6tialyrnJJOn0EROgz1fiZ2O2mR1lZ4qYGj1R81pHpwQ2S3zShoIGdKIhxmqLey62Cut0iZZUwPjx6UOTXmR3FuC5q6rszzkbrtVp4FrIX01VNTSNwsUisVPQp+fzDtm2G2ttW0y+0rEwx1V49P/URH/idU+adPrybWJr+aHIbTNnM5nJTAGQPUx8zEGQAzMQZADMxBkAMzEGQAzMQZADMxBkAMzEGQAzMQZADM4nV8XjdL3NnPNNJ9yKp5+PQ+o+Onbj9nk/VU88EP0lblIxfJSeaIr/RkTzT5AAEZJcAAAcrpH5UWz7VH+sh6AQ8/aR+VFr+1R/rIegskz0Z/Jf1+hA9Lvzo+n1IC5GSSkQIC5GQCAuRkAgLkZAIC5GQCAuRkAgLkZAIC5GQCAuRkAreKKb88EWHMmoJ8cU8S1P7ZoNvI3/4Ij27moIs8fiHfrmmx31NxvNHvX2e35HoEAEAOngAAHzzxMngfFIxHxvaqOaqc07Dx9td0LWaN1FM1sD1tdQ9X0ku70E+oq9p7HciKcXf7Pb77bZLddKaOpp5UwrXp96L1KbDDr7qUmfgvE1GL4Wy9FlwVOB4V3e0nXwN26/2E3CjfJWaVm8sp+fksi4kb6HdfvNPXO319qqlpbhRTUkyc45WKik8q34LKZxu9nic7t4fYqrlIn2PjyT0FyMmUYJzultW6i01UJJZrtUUqZ4x7+Y19LF4G6dA7eoJ3R0eq6Tydy8Eq4E6Hrb1HnveQiK7GG+aYNnDK9pO0ntTibOni1mqvYXdyXge87bX0lxoo6yimjqKeRMsfGuUVD7M8DyRsQ2g1ekb1FQVsyvtFW9GytVeELl+en4nrOKRskaPRUVF4oqdaEFv0H0pNReB0LC8SjvRaycU4n6gAwTaA/KqTehe3tYp+p+VR+1Pz9BSreJY/ung++R+KvddCnJlTIn9pT40Ptv7kkv8AXvTktTIv9pT40U6lH+W047P+YpMEyfZa7fWXS4QW+3wPnqZn7scbeam9dO+D9AtA198vUyVLkyrKdqbrfWvMxbeIwVd0qmXTwyxc/KTM8/ZVC5zzNl7WNlFdo6lS50lUtfbd7de5zcPiXqz3d5rV2D2r2o7LNpHvQ8LNSStJs5UyUnWb18ET/emof5KD3vNF54m9PBE/3pqH+Sg97zBxv1JxsMA9eYeil5HWtqP7nl++wy/qnZV5HWtqP7nl++wyfqkDr/ms6nSLX5D+i/I8TL1/pEUvznekZOpJ3Tj7u8E5neNg8Xjdq9lz1Pe/2MVTo6cnHetgjkj2r2VyrzV6e1imHiHqz+hmYd61H1Q9ioUiFOaHXUAAAMV5njHbX+6nfvtX4Ieznczxjtr/AHU799q/BCQ6OesO6EU0s9XZ1+h09wzjGFwvcF4qc/s9sMGpNYUNlqpJYoah2FdHzThkmUsjYmK9xBYo3SvRjeJwPjJPpu/pBz1VekrlPSf+rzpv/jFz9jP+kkvg9WFGfF3q4sXt3WKab8do/wCIb3/x/EeXxPNip9HKH729lNNWRx1dT5LArunL4vf3E9BtrWOwm92umkrLJXsurI0ysL2eLk9XUpqCVkkMr4po3xyRuw9jk4ovoNhXuQ2kziU1dmlPUflM09K7E7Bs1pJG1VousF2uuOMk64e39FjvNNytPA9PNJBKyanmkhlYvQka9UVPWei9gm1GovUyaZ1BJv1iM/Y1Sv78idTvre8jOLYVM3OZHaxLcDxiB39BW6pvFoMW+aZEbJeDFyZQyDgDyX4TMKRbUp3J++0kT19m7+BrLqNoeE5Ij9qMjU/e6KJq/wBpfxNYZ4HScN9Uj6HJcW9ck6mILkZM81xAXIyAQFyMgEBcjIBAXIyAQFyMgEBcjIBAXIyAQFyMgHw6i+T9w+zSfqqedz0NqR3+z9x+zSfqqeeSH6Td+P2/QnmiP5UvVPkAARcl4AAB91glSC+UMy8mVDHf2kPRCrljTzZC7cmY/wCi5FPR9K9JaaKVq5R7EcnrTJLNGXZpIzoQnS6PtRP6/QzGACWELLgYIAULgYIAC4GCAAuBggALgYIAC4GCAAuBggALgYIADJvM3N4KNakOsrlQK7HlFJvoneip+ZpnqO57Fbwll2k2ipe7djmk8nkVex6Y9+6a7FIllqvRDZYTNsrkbvM9ltMjFvmmRzg6yAAAdT2g63smjKOOe7zPbJNveIhiZl8qpjOOrrTmaC1rtv1Hd2yU9lYlppXfPa7Myp6er1GzvCbsfwnoNtwjZmS3ypJwTjuLwd+B5a4onaSvAqFeeLaOTNSEaRYhZhm2TFyQ9DeDttDSviXTF7qnvq2Kr6aaV+XStXirVVfnG4r3YrPfaZ1PdbfT1kS9UrEdj0KeHKaeWlqY6mlmkhmjej2SMdhWr2npPZFtiorxFDaNSzMpLkiIjZ3YSOf8lPPFsKfE/b1/h4HrguMRytSvZ9mZ8+rtgNoq0fNp6uloJF5Qyqskft5oae1Zs31fptXurrVJNTJ/3im+MZjt4eb6z2WyRj0RWvyi8lQStR7VRyZTrRTBq45ZgXJ29PM2FvR6pY7Ue5fI8C7qJyC8OBurwntM2e01dvu9ugjpp6172TxxphH8M7+PpGlE58SZ0raWoUkRMiB3qi1J1iVc8g3ezwPaWyC5Ou2ziy1cq70nk6RvXvZ0fwPFycHHsfYXSvotltlilRWudCr8L2Ocqp92DS6StbsWL5m/0UcvpD08jvIAIaT8xOP1JVNo7DX1jlwkFPI/K9zVORya58Ia8pZ9mde1j92auVKSPj9NeP8AZyetaPaTNYnipi3JdlA9/JDyRPJ42d8v01VfvPz5F+dxK3mdSa3VTI5C52a5m6/BStEVVfbtd5WIr6SNkUeepX5yvsQ9J4TB528Emujjrr5bnK1HyNjlTvxlPxPRKr0Tn2Nq91t+udL0fRiUkVp1nabTQ1mgL7BM1rm+Qyv49qMVU+9DxKe7tRUSXGxV9vV275TTSQ57N9MfieF6umnoqyakqYnRzxPcyRq80ci4VDa6Mvya9ho9LI1143+R+St4m9/BFTFx1C7/AMOBPveaJaekvBTs09Lpq4XaZuErZ0bHnrazr9quNnjr0ZTVF8TV6OxudeavI3YdZ2qPRuzu/qvVRSfqnZjoW3u4R0Gy67K52HVDEgZ3q5fyyQio3WnYnmh0G69GVpFXkp496uARCeaEOoeByJ3Ey6jsey+sSh2g2KqV2GtrGNX+cuDrnzDOlmfTVMNRHwfC9Hp6UPKxHtInNPas/ZStfyU98s4oZNOK0rc4bzpy33OBcx1NOyRvrbyOVReJy5zVa5UU6/HJrtRyeJkACh6Ed1njDbT+6lfvtP4IeznLwPGG2dc7Ur/j+M/ghIdHPWF6EU0s9Xb1OodR3fYT+6lZP5V36qnSOZ3bYa5E2p2TPD4136qkru+rP6KQ3D/Wo+qHslCmO8mRk5mdcRSrjsyeRPCJt1Nb9p9b5O1GJUQxzvRPprz9x6mv98t1it8tdc6mOmgiblznrjPcnap432jajdqvV1de8ObHK/dha7qjTghItHIpFnV6cMiKaUTR7BGeOZ1x3nH22S4z2e80lzplxLSzNlZ34X/Kes+PmfXZrfUXW8UltpUzNUzMjZ61wTCfV2a63mQeDPaNyPdtHK2eljlZ0mvajk9Cn7ryPwo4mwUscTEwjGo1PQh+6nLnZa247DHnqpmUxdyKfHea2O32uqrZeEcEL5HepMhrc1yKvdqtzPIG3G4NuO1K+SMXLIZWwJ/MY1F+9FOlIh9V1qn11yq66R2X1E75V9LlyfM7kdPqx7OFrOSIcgtSbWZ7uakwMEBkGKXAwQAFwMEABcDBAAXAwQAFwMEABcDBAAXAwQAFwMEABx2qXpHpq5ucvKlkT1q1Tz2b32iS+J0ZcnZwro0b7VRDRBC9JXZzsbyT6nQNEmZV3u5r9AACNkrAAAB6C0jMlRpi2S+cq0zU9iIh59N37LaltRo+ja3nEr4nelHZ9yoSPRp+VlzeaEW0rjzqtfyX5odoMTJ3NcGJNGnPgACpQAAAAAAAAAAAAAAAAAAAAAqGUMjopmSxu3HsXeYvYqGKFanEtcmbS5rtVcz21s4v7NS6Ot13aqb8sSJK3PmvTouT2odk4KeavBj1elvvE2l6uTFPWr4ylVV4JInNvrT3HpRmN05tiVZ1WwrPA6rhNxLdZHePiZgAwjaHG6htsF3s1Zbqpu9BUwvikTucmDw5erfNartV22oTEtNM6J/qXB7zdxTieUvCWsS2vaAlexisp7lF41HInz28H/gvrJFo7Z1J1i5kU0oq68STJ4GrOZki4U/egpJ7hXQUNHH4yeeRscbU61VeBz2tdFX/AElWrFc6F6wr+11MaK+Nyen5vrJe+eJj0Y5d6kJZBK5m0RNyH26Q2l6v0yjYaG6LPTJ+8VKeMZ6utPUp3J3hB6l8Vu/BNu38edvP92TTfAcDFkw2nI7WcwyYcUtxN1WvXI53Weq71q25pXXidsjmJiONiYZGnYiHAdZkdk0Voq/6trUgtdE/xe98ZUyJiONO3PX6jJ1oasfJEMdGzW5OaqfjoPTdXqrU9JZ6Riq2R+ZpMdGONOaqe1rdSxUVBBRwJuRQRpGxOxETCHU9luz+26ItSwwr4+tl41FQ5OL+5OxDuuGpyIJjGI+mTdnuodDwPC/Qos3d5TNocAao3p+auRMZPNnhUajZXago9PwP32UUfjJ0avKR/mp7Peb61jfKPTenKy71jmtjp41c1F+cvUnpVTxPerjU3a71dzqnb89TM+R6+lSQ6PU9rMsy8EIrpNd2cKQt4rxPjcQAm5z87Ns01PLpHV1Jd0a6SFF8XPG3m6Nef5+o9m2uupblb4a6jlZLTzMR8b2LwVFPBq9hsjZLtSr9Gu+D65H1locufF/PiXrVq/gR3GsLW1/Vj4oSbAMXSq7ZS91T1s/0GrtpOx20aquL7pRzvttfJ+2OYmWSd6p2ncdKav0/qWiZU2m6QTovNm/h7V7FavE7Blrk7SIxSTVZM03KTeaKtej1Xb0U0RYvB8poa1kt4vUlTC1crFDHub3rN32yipbbQxUVFAyGniajI440wjUPoVUTsOPu94ttop31NxrqakhamXPlkRpdPantL21zLK1OrSRdmmRyDnYTieYPCQ1rHfL1Hp63zeMore/enci9F8v+HE5TarttSvpZ7PpJZGRvRWSVzkwqp17ifiaNVXPdnm7tUkWCYS9r9vKnQi+P402Rvo8K7vFSekhXcSEqIaCpjJC4Lih6Z8FvUDa7Sc9hlf8AHW+RVjRf4N659+8blbxVVPFuyrVMmk9a0ly33NpXr4qqb9KNfy4L6j2bRzxVNPHNE9r45GI5rk5Khz/HKi17GsnBTpej130iska8Wn79R8tyqPJLfUVCN3lijc/HbhD6j4b3E+a0VccSK6R0D0RE61walmWsmZvJc9Rcjz3P4Q12liVsVgpGP6lWVVwadvNxq7rdam6Vz2uqqmRZJFTllTsv+i/X+PkxW+1n5j/Rfr7/AJXrv6TPzJ9VShXTWjVEXqc1uriNlcpEVU6HTkTPWfRQVdVba6KuoKh9PUwvR8cjebVQ7T/ow2gf8sV39Jn5j/Rfr7/leu/pM/My/TKzkyc9DBbStNXNrF9x9bdsG0ZqI1NSO4dtJAv9wwqNru0SZm4/UsqJ9SmhYvtRh8/+i/aB/wAr139Jn5hNl+vl4Lpeu/pM/MxtTDv/AJ+Bl6+J/wD18Tr14vd4vMvjLrdKutc3ks0yvwceuOo77S7Htok6t/8AgDom/Skqokx6t/J2K0bAdVTqxblW0NGxee4qyOT8D0XEKUKZNeh5rht6Zc1YqmoERXORE4ryPQfg8bNqilqWatvsD4X7v7Cp5Ew5M/PcnV3Idw0Bsd0zpmVlVO2S51ycpZ/Mb6Gcvbk2W1ERFwpHMUxxJ2bKHh4qSfCNH1gck1jinBCt80yAI4S4jlNU+Enqb4F0M+2wP3aq5v8AEN7mc3r+HrNpSvYyNXuVERqZVV6kPHm2nVqas1lNPTuV1BSZgpvronN/rU2uDVPSbGa8ENFj970WtknFTozvOKYg6CczAALi0AAAAAAAAAAAAAAAAAAAAAAAA6dtgn8VpNIkXCyztbjtRMqv3ohps2bttqcRW6j3uKufK5PuT8TWRAcfk17ipyRE+v1OmaNR6lBq81Vfp9AADSm/AAABtXYpVb9srqJVTMcyPTtw5MKvtahqo7lshrFp9WJBvYbUwuYvpTinuNng82yuMXnu95qMdh21CROSZ+43I7ziGRidEOWAAFSgAAAAAAAAAAAAAAAAAAAAALkgAP2pZ5qSojqaaV0c8T0fG9OaKnFFPYGyDXFNrPTjJXua24UzUjqos8d7HnJ3KeOus57RGqblpK/xXW3ScWuxNEq9GVnWimoxXDkuR7u8nA3eDYmtKXf3V4nuDr4chxyqLyOu6E1Za9X2aO5W2Vq54Sxr58T/AKKnY19JAHsfG5Wv4nS4pWSs12b0UqnF3uw2i9NjS626mrEiVVj8dHvbpygwUaqtXNC9zEe3JTrtv0dpmhq46uksdDDPEuWSMhaiopzNXS09VC6GpgZLG7zmuZlFPp5Dgpc571XNVLGQRsTVRu46BfdkWhLurpJLIyllX59K9Y/uTo/cdeTwfNG+N3luF8VPo+Pj3f8A8ZuAHuy/ZYmSPUxX4ZUeuaxoa/seyDQtoVkkdmSqmZ8+qkWT7vN+47tR0tPRwNgpYI4Y2+a1jMIh9RDxlnkk77lU94asMP5bEQGQB5mQRVwYyPa1iuVcInNewOX6xofb1tSSBs+l9O1LXVC9CsqI1z4r6ifWMmpUktSajDCvXY6cW0edR8IPXialvXwJbps2yheqPcxeEsydfoQ1PnCldwB0SnVZWiSNpy27afalWV3iYgAyzDGS4IC0qftDNLBIksEz4ZPpRrhTn6PXGr6Nm5TalubE/l1U650e8nA8nwRS99uZ7Mnkj7jlQ7NUa/1pOzdl1Pc3p/KqhwVfX1lfJv1lVUVL+2WRXnzZx1F3k+iWsrRR9xpV1qV/fcq+0nBOZAD3PEAAuLQXJAAZebwPQ3g2a+8ppE0hdaj9kRIq0T5F4vZ9D0oeeOa5P2pKmopKuGqpJHQzxPR8b282qnWYF+k25Ds19hssNvupTI9Pae+Ex5o6zWWxfaVS6voGUFcrILxTxp4yPP7aifPb+Rs7JzuaB8D9m9DqFazHajSSJdwBkDyMgxBkAMjEGQBXIxDkMgAY/OKUAEyReQVcGvdrm0ah0XbFhieye7Ts+IgRfN+uv1T0ghfPJs2Jmpj2LEdeNZJFyQ614Rev0s9sfpq2Sfs+rZ8c9jv2mPs9K+7J5oXmfVdbhV3Kvnr6+d9RVTvV8kjutT5U5HQ8OopTi1PHxOYYnfddmV68PAxABsTVgAAAAAAAAAAAAAAAAAAAAAAAAvSIV3FM/VBcac2v1Xj9WeJRcpBC1vrXLl950w5LVFYtfqGuq8qqSTO3V7kXCfccacxuy7aw9/NVOu4fDsKscfJEAAMUzAAAAchpyuW232irk/eZmuXvTPH7jjwXMerHI5OKFkjEkarHcF3HpVFR2HNXKKmUL3HBbP7gtx0rRTvdvPazxT172rj3IhzqczqMMqSxNkb+44/ZhdDK6J37VyIAD1McAAAAAAAAAAAAAAAAAAAAAAAAAAtKnPaM1VeNJ3ZtwtE+4uU8bE7zJU7FQ9UbNdpNj1nTJFG9tLcmp8ZSyL0vV2oeO95T9aOeakqGVNLM+GeNcsfGuFRTVYhhEdtNbg83WF41LRXLi3ke+d4I7geZ9n+3S6W1jKLU0LrhTJwSpj4TJ+l1Kbv0prnTGpURtousEkqpnxDnbsifzVIXaw2xWXtN3cyeU8WrWk7Lt/I7WCNVO0phG0zAAAAIfLW1dPR076iqnjhiYmXOkejWp6xkq8C1zmtTNx9Gew+euraeipZKmqmZDBG3ee964RENY6z226Xs8UkNrc671SeakHCPP6f5ZNCa41/qHWEqpdKzcpc5ZSw8I0/P1m4pYJPZXNdyeZor+P16yZM7S+RsXa7tndXRy2TSb3shXKTVicFcnYzs9Jo5znKquc7LlXKgxJpTow1I9WMgV2/Ldk1pFAAMwwQAAUAAAAAAAAAAAAAAAAAAAbwABU+m31lVQV0VbQ1EtPURP345I3YVFPSGyXbNQ3eOG1amkjo7h5jJ1XEcy/gp5nVewvzjX3sOiuJk7jzNnh+KTUn5t4cj33HIjuLFRWn6czzb4PGrtTPuU1tqap9VaqeHO7LxcxepEU9AUV2pKjDd/wAW/wCi45rekipWlqvdvQ6dh87rtdJ2tyQ5MGLXZTgZFUVHGSAAVAAMHLgZgqL6COciczpGtNp+lNLPkgrK3yirj86mp+m9F7+w0LtA2x6h1KslLQu+CLcvDxca5kkTvf8AghsaeFWLXBMk5mnvY1WppvXNeSG19q+1+3acZPa7I9lbdsYyi5jhX6y9a9x5nvNyr7rcJbhcap9RVSrl8j14qfKrl6vapEX6RNKOGxU07O9eZAcRxWa8/N3DkTgQA2ZqwAAUAAAAAAAAAAAAAAAAAAAAAAAAL804zVdd8Haar6zOHMhVGfpLwQ5ROZ0DbPcFgtNNbY3LmeRXP4/Nb/iv3KYd+dYKr5ORscMrrZtRx+Cr8E3qaoVcrlSAHMzrQAAAAAAAABsfYvc0bNV2iSTCPxLEi9vJyJ6sew2fjgee9M3FbTfqOvTO7FIivROtvJU9h6DY9sqNkY5HNcmUVOtCcaO2tpXWN37d3sU55pRU2VpJU4O3+1C4GCAkBFy4GCAAuBggALgYIAC4GCAAuBggALgYIAC4GCAAuBggALgYIADIGIBUvXnrMmOfG9Hse5j0XLVReKKYZKWqmt3iqOVvA7fZNpGtLOjWUuoKl8beTJ18Yn3nbrft+1hA1G1FJbKvvcxWL9ymo89wMKXDasneYhnw4pbi7sim8meEVc0Tp6bplXtSpVP7p+FX4RF/cn7FsNBEv/iSPf8AkaUJlTw/Baf9pkLjt7/kNlXbbZruvarYqulomr/Aw8fap0i93+83uXxl2udXVqi5RJZFVqeo4suWmWyjWh7jDDmv2Ju+9VIXBAZZiDAwAChcDBAChcDBAAXAwQAFwMEABcDBAAXAwQAFwMEABcDBAAXAwQAFxgveReKn3We3zXO70tup2Oe+olaxET08zxmmbFG57uCbz1ijWV6MTipvHYXZfg/Sa3GVPj7hJ4xO6NOCfivrNgHzW2ljoLfBRQtwyCNI2+o+k+X8ZvvvXpJ18V//AA79hdRKlRkKeCH0U9ZUw+ZO9idmT7IL7Wt87cf6UOLBjw4hYi7r1Qy1gjfxQ51uopuunZ/SMV1HMvKBifzjhAZP45dyy2h5eiQ8jlZb9Wub0dxvoQ+Keuqp/wBtneqdmcHzgxpcRtSrk56qeiV42puQ8zbUfl5d/wCX/A60vM7JtQ+Xt2/l/wAEOtO6j6bwb1CH/qhwLFPXJOqlBiDZmAXAwQAoXAwQAFwMEABcDBAAXAwQAFwMEABcDBAAXAwQAFwMEAAwMAAqZY6zSG064/CGrKhrXb0dPiFuOWU5/fk27qW4ttVhq69y4dEzoJ9bgjfeefJHOe9z3Llzlyq95FtJbWTGQJ1UmOidPN77DvDcn1MQARAnIAAAAAAAAAN1bLLv8J6bZTSOzPRr4ty9at+avsynqNKnZdnF5+B9SRLI7dp6nEMvcirwX1KbTB7fo1lFXgu5TT45S9LqORO8m9DePRHRCJ2kOiHLi9EdEgBaXojokABeiOiQAF6I6JAAXojokABeiOiQAF6I6JAAXojokABeiOiQAF6I6JAAXojokABeiOiQAF6I6JAAXojokABeiOiQAF6I6JAAXojokABeiOiQAF6I6JAAXojokABeiOiQAF6I6JAAXojokABeiOiQAF6I6JAWlTJFTkbS8H+y+UXapvsrOhTJ4qNfrqnH7veaxhhfNLFHExXvkejGInWqnqHRFlisGmKS2xo1HsZmZUTz3rzX8CB6fYt6FR2LO+/5eJMND8M9KubZU3N+ZzIAOBHYgAAAAAAACqcSi8DzLtQ+Xt3/AJdfwOtrjKHY9py/7eXb+XX8Dra80PqfBvUIv+qfI+fMT9bk6qOA6JFBszAL0R0SAAvRHRIAC9EdEgAL0R0SAAvRHRIAC9EdEgAL0R0SAAvRHRIAC9EdEgAL0Su6jE/G4VMdFQzVlQ5UjhY5zlxx4JkoqoiZqXsYr3IiGu9s14RFgskD+H7bOid2d1PeprQ+y9V810utRXzr05nq7HYnUnsPjOaX7K2bDpOfDodZw2mlOs2Lx8eviAAYZngAAAAAAAAAJwXKAAG8dm97S9afY2V+aqlRI5EVeLuHB3rTgdmTkaI0FfFsV/ineq+Ty/FzIi9S9fqN7NVHMa9qorXJlFTrOgYNd9JgTPvN3L9DmWP4etSyqt7rt6fVCAA3BoQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC8ykTkfRb6WauroKOnZvzSvRjETrVTzkkbGxXOL443SO1WmwNhmm/hG+vvFTFv01B+1ovmrJ/gb3OH0fY6fT+n6W20yNRWMzI/re9ea+05g+a9KsZdiuIPkTupuTod00fwz8Opoxe8u9eoABHDeAAAAAAAAFW8UKLwPMe035eXf7Sp1xeaHYtpfy7u32hTrq8z6mwj1GLoh8+Yn63J1UgANoYAAAAAAAAAAAAAAAAAAAAAAAAAAMi0qOOTXW2K/blPHZKd/SkxJMqLx3epF9PP1d53q8XGG2WmprqhU8XCxXY7eGEb9559u1dPc7lPXVDldJM9XLleXYnqI/j93ZQpC3i7j0JRozh23n27+6zh1/g+UAEJOhAAAAAAAAAAAAAAAA27so1Glfbvgipf+yaZvxaqvF7OpPVy9GDUR9Vrrqi23CGupXqyaFyOapn4dddTmR6cPHoa7FMPberrGvHii+Z6MwQ+DT12hvVphuEC+e3Dm581yc0ORcvE6NHI2RiPbwU5VNE+F6sem9DEAF55AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAyyATBuHYPpbDH6mrYebVZSI9Pa/wDI6FoHTNRqbUENKxjkpWLv1MnUxn+PI9K0dPDS0sNNTsayGJiMYxOSIhzD/UDSP0aL0GJe07j5JyJ/obgm3k9LlTcnDqfsADiZ1QAAAAAAAAAAAq3ihReB5i2l/Lu7faFOurzU7DtJX/bu8faVOvLzU+qMH9Ri6J8j57xL1uTqvzIADZGCAAAAAAAAAAAAAAAAAAAAAAAAXkTBV4qdZ2h6jSw2dY4Xp5bUNVsXa3td6E5J3oeFiw2CN0j+CGTVrSWJWxR8VOl7WdQ+W1yWilkzT065lVF4Of2erPtOhlcqucrnKqqq5VV6yHNrdl9mVZX8VOsUqjKkDYWeHx8wADHMoAAAAAAAAAAAAAAAAAA7Rs81M+wXPcmVXUU6okrfor1O/wA/kbticyWJssbkexyIrXIuUVO081GxtlmrUp5WWW5Sr4p3CnkVfNX6K9y5JLgeKbJUryruXh5KRPSLCFmb6TCnaTj5obQ5jdGMDJMvIgK+QwMEBUoXAwQAFwMEABcDBAAXAwQAFwMEABcDBAAXAwQAFwMEABcDBAAXAwQAFwMEABcDBAAXAwQAFwMEABcDBAAXAwQAFwMEABcDBAAXAwQADAwDIFQ1M8+B+9upKivr4qGljdJPKqNYxOtT8MOe5ERuV6je2x3RfwRSJe7nD+z6hnxbHfvTPzUj2kePQ4PUWRd7vBOa/Y3eCYTJiVhI07vj5HZdn2mKfS1hZRscklVJh9RL2v7PQnI7GAfNt65LcnWeVc1Vczt9WtHWhSKPggABjmQAAAAAAAAAAAVbxQovA8w7SPlzePtDzrypxOwbRvlxePtTzr68z6own1KLonyPnzEvW5OqjAwQGyMAuBggALgYIAC4GCAAuBggALgYIAC4GCAAuBggAGACSvbFE6WVyMY1Muc5cIiFq7i5EzXI+W83KltVvlr6t+7FGme1XKnJpobUV2qb3dZa+pXi9cNbngxvUiHMbQdTyX64eJhe5KGBypG36a9bl71OrEGxrE/Sn7OPup8V5nSMBwn0OPayJ21+CcvuAAaIkIAAAAAAAAAAAAAAAAAAAAAKiqioqLhU5KQAG39mWrUudO21XCT9mxJ8U9V/bWp1ent7U9B3brPNsEskEzJoXujkYuWuauFRTcmgNXxXynbRVipHcI05Z4TJ2pnhlOwmeC4ukqJBN3vBef8AJA8ewNYnLYgTsrxTl59DtwK7HUQkpEQAAUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABfSCpc5XKhcqmXKMby5NkbKdn77xLHerrG5lvYuY4nt/b1T8DU4ti1fCq6zzLu8PNTY4dh0t+dIok3/I5DY7oV0749Q3iHdhYuaWByeev017uw3MvDiYsY2NiNja1GJyRE4IZHzrj2Nz4vZWaX2JyQ7ZhOFRYbAkbOPj5gAGkNqAAAAAAAAAAAAAAVbxQovA8wbRPlxePtTzgF5oc9tE+XF5+1v95wK80PqnCPUouifI+e8S9bk6qYgA2JggAAAAAAAAAAAAAAAAAABO8uPnFpUIuEyv8A/DVO03WDq5z7Nbpf2MxcTSN+eqfNRexPvPs2kazTEtntUqLxVs87F4d7Wqn3/cazInjeLI5PR4V6r9CcaP4Hq5WZ03/tT6/YAAipMgAAAAAAAAAAAAAAAAAAAAAAAAAAAfpTzS08zJoJHRyMXea5q4VFPzBVFy3oUVM9ym5NCa0gvMbKKvc2KvamEdwxKidnf3HcuKnmpjnMej2OVrkXKKi8UNo6C16yVsdtvb0STgkVQ5cIuOSO92SX4TjaPRIZ1yXnz6kHxrR9WZzVkzTxTl0Nikz3IEyrEei5ReSjmSgh2RMjJcDBaCZGS4GACZGS4GACZGS4GACZGS4GACZGS4GACZGS4GACZGS4GACZGS4GACZGS4GACZGS4GACZGS4GACZGS4GACZGS4GACZGS4GACZGS4GACZGS4IXAyReHEJ53SLhZHojWqqr1Ibc2Z7NHK6G76ijcic4aNfe/8AI0uM43VwiHbTL0TmptcLwmfEZdnEnXyON2XbPJLo6K8XuN0dCi5jhXgs/wDh7zeMTWRxpHExrGMbhGomERAxGtTda1rGpwRETkZHz5j2kFjGLG0lXs+Ccjs+EYPBhsOpGm/xXmAAaE2wAAAAAAAAAAAAAAADgCreKFF4Hl7aH8t7x9qf7zgc8UOf2h/Li8fa3+84HB9U4V6lF0T5Hz1iHrUnVTHIyXAwZ5hkyMlwMAEyMlwMAEyMlwMAEyMlwMAEyMlwMADIyVUPyqZoqeBZ55WRRMTLnOXCIhVVaiZqVaiuXJDNz0aiueqIiJlVU1ntD1x4xJLVZpejxbNOxy4VPot7v8ofBr7XMl1V9Ba1dDR5w9/J0n5J3HRSIYtjetnFXXqvPoTnBNH9nlPZTf4N5dQvFcqACLkwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAO6aJ1zVWhWUVwc+ooeSccujTu7u78kxtq3V1LcKRlVRzsmidyc3qU84nK6ev9xsdSk1FMqNVenE7i13pQkGG44+vlHN2m/FCN4to/Hazkh3P+CnoFVVQneda0nrO2XxiQud5PW8vFPXg79Fev0HZiYw2I5260bsyA2astZ+zlbkpiDIHuYxiDIAGIMgAYgyABiDIAGIMgAYgyABiDIAGIMgAYgyABiDIAGIMgAYgyABiDIAGIMiIrUXKqiIC4yYiKvT4H02q3Vl1rmUNBA+ed7uijEOh6t17b7WrqahxV1SLhcL0G+lU6/Qb/wDBW1tpa+6UjoWTUkGo2I5KqFyYklTPBW55pgiWkWk7MMhVYE13fD2kpwbRqa89HSrqNX/Nx3DZ3s4o7AjK+57lXcuadbIvR2r3mwQDgWJYpYxKZZrC5qdboUIKUepEmSAAGuM0AAAAAAAAAAAAAAAAAAAAq3ihReB5d2grnW95+1v95wXWhzuvvlreV/8AOSe84PrQ+q8K9Ti6J8j56xD1qTqpiDIGeYRiDIAGIMgAYgyABiDIADGCZVQ5URFe9URE5qp0jVu0Gjtu/S2pG1VUnBZF4sYv978DHs2YarNeV2SGZTozW36kTc1Oy6gvdvsNG6orpkRVyjI2433r2InZ38jTWrdU19/qF8Y5YaVq9CBq8E717VOKudfWXKqdU1s75pXdbl5dydh8pCMSxiS3mxm5nLn1Og4TgUVFNd/afz5dAADTG+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAK1zmuRzVVqpyVF5HeNKbQq2gRlNdUdV06cN/PxjU9fNPSdGBk1rc1V+vE7JTFt04bbNSVuaHoizXe2XeBJ7bUsl4IjmrlFap96o7rPN9DWVVDUNqKOokglbycx2FNgaa2lyxNSC9QLKnLx0fBcd6f59BLKWkMUu6dNVfgQnENF5ou3XXWTl4/wAmzhunx2q7W66QpNQVkUze5URzV7FRT7VUkEciSJm1c0IxJG+N2q5MlJgYALywYGAAC4GCAFC4GCAAuBggALgYIAC4GCAAuBggALgYIABgYALSowMAN48i4qXGRg4q+6itFljV9bVtR+OjEzDnOXsx1J3muNSbRbhW70NsatHEvz85ev5Gut4rWq992a/2m1o4Pbub2NybzXgbF1FqK02OBXVlQnjVTLYmrvPd6uzvXBqzVWuLleN6CnVaOkXhuMXi5O9fwQ6tNLLNI6SaR0j3LlXOXKqYERvY1PZ7Ley34+8m2HaP16mT3dp3NeHsQH7UdTUUdVHVUk8kE8TkcySNytc1U60VD8QaZUzN8ek9kXhPXK1pDa9dU7rjSJhqV0SfHNTtenJ3pTC+k9U6R1Tp/VdqbcrDdKevp3JlVjdlW9zk5ovcp/MM5jSupr9pa5NuNgulTQVDV86J+Ed3OTkqdykcxDRyCx24ey74GdBefHudvQ/p6Dyxsw8KmJ6Q0Gurf4t3Bvl9K3KelzOaer2HpDTGpbDqagZXWK60tfA5M5iejsdypzRfSQ25htmmv9VuSc/A2cViOTgpy4AMDyPcAAqAAAAAAAAAAAAAACreKFF4HlvXfy0vH2uT9Y4THE5rXXyzvH2uT3nC9Z9VYZ6nF0T5Hz1f9ak6qMDBAbAwhgYABUuBguHDCoChMqhd1VJlOs4i/ans9ljXyuqasv8ABMw57l92O9TylmZE3We7JD3hgkmdqRtzU5jK73A4TUep7TY41Wrna+ZU6MMfFy/giew13qPaLcq1HQWxvkUKrxfnMi+vq9R0qWSSWRZJXue9y5Vzlyqkcu6RMb2a6Zrz8PcSvD9F3u7dlck5Jx9qnZNV60ul8c6JrlpaTqijXG9+kvWdYAIrPYknfryLmpMq9aKsxGRNyQAA8T3AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP1pamopZmzU00kMjVyjmOwqHcbFtGu9Hux3Bra6JOGV6L/AGpz9Z0kGTXuT1lzicqGLZpV7SZTMRf85m8LNrjT1yVGuqVpZXL5s/D7+R2OJzJWI+J7XsXkrVyinmw+623i6W5yOoq6eDC5w1649hIK2krm7p2Z9NxGrWibF7UD8vJd56I4E4Go7XtKu8CIytghq2JzVOg5fYdot20qxzoiVUNRSvXn0Uc37vyNxDjdOXi7LqR+xo/eh/ZrdN/8ndVQhxdBqSxVqIlPc6dy9jn7i+xTkmOY9Mse16drVybOOWORM2LmamWGSJdV6KnUyBceopeeRiAXBUEALgAgGC9EtBAXHrMJJIokzJIxiN85XLgrmiFURVP06PYY8DiK/VGnqFF8fc4FcnzWO31+465ctptqiTFFSTzuTHF2Gpn/AD3GFLiFaHvSZGdBhduf8uNV+HzO+4w3ifPVVVPTRrJUTRxRpzc9yIn3mobrtFv1Witp1io2r/Bpl3tU6tW11ZWv36uqlmd2veqmnn0kiZuibrddxvauic79870b03qbfve0GxUO82mV9ZKnDEfm+tV6vadEvuvr7cd6OGVKKFfmxecvpdzOpA0drGrVjdnqpyTcSSngNOtv1dZea7/4MpHvker5Hue5eaquVUxANTxN1wAAAAAAAAAByNgvt4sFc2ustzqqCoauUfBIrV9eOZxwKOajkyUIuR6K2f8AhT6ktiR0urLdDeIEwizxYjmx2qnmu+49AaF25bOtWNZHT3yOgq3/APd63ELs9iZ4L6lP56g0dvR6nY3omqvl9jMiuys47z+qUUscrEfFI17VTKOauUUzP5q6T2ja30srUsmpK+mjbyhWRXx/0XZQ29pPwrNVUO5HqCzUN0YnB0kSrC9fen3IR+zoxZjXOJUd8DNjxCNe8h7MBpDSnhObOrvux3J9bZpl5+URbzM/pNz9+DZli11o6+IjrVqW1VSryYypYrvZnJpZ6FmFcpGKhlsmjk7rjsYMWPa9Mtcjk7UUyMM9AAAAAAAAC9vFCi8Dy1rj5YXj7ZJ7zhUOZ1t8rrv9rf8ArHDH1ThnqcfRPkfPN/1mTqoGDGWSKJu/NIxjO1y4OIr9U6fo1xPdadV60Yqvx7FMuWWOJNZ6oh5RVpZVyY1V6IcyuOoqNXvOhXPaZaokVtDSz1DkwiK7DWqnvOq3TaHf6vebA6GkYv8ABty72qaufHKcW5HZ9N5uK2jt6berdVPP/MzcNXU01NGstTUxQtTmr3I1PvOqXraLZKDLKJH10qcE3UwxPWvH2Goa2trK2RZKuplncvW9yqfOaO1pJLJuibqoSGrorCzfO7W8k3J9ztd915fbnlkcyUcS8N2Hgqp3rzOrPe57le9yucvNVXKqYg0U9mWw7WlcqqSOvVhrN1YmoieQAB4GQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD6aavrqVc09XPEv1Xqh8wKtcrVzRS1zWuTJyZnYKfWepYERG3WV6Jy8YiO95yNNtH1HF576eb9KPHuOnAy2YjaZ3ZF95hyYZTk70Tfch31m0+7J59BRu9G8n4n0N2pVWcvtcS+iVfyNdA924zdbwf8E+xjLgOHr/tJ8fubI/0pSf8HZ/Xf4GEm1KqVcx2mFP0pV/DBroFy41e/wCT4J9i1MAw9P8Ab+K/c75LtPu7vMoaJvpRy/ifFUbRNRyoqMlp4kX6MSL7zqAPF2KXHcZFPdmD0WcIkOdqtXajqM791nai9TF3fccTUVdVUOV09RLKq9b3qp+AMV88snfcq+0zI68MXcaidEAAPI9gAAAAAAAAAAAAAAAAAAAAAAAAAAAVrnNXea5WqnWikAB2Gy641jZd1LXqe7UjW8mx1T932Zwdwtu3/atRYRNTvnROqaCN/wB+MmrgY8lOvL32IvsQvSR7eCm9rd4Uu0inREqYbPWIn06dzV+5xzVL4W+qWY8o0xaJO3cke38zzeDFdg9F3GJD0SzKn7j1LB4XlUiJ4/RUSr9SuVPe0/ZfC94cNEcf/mH/AOh5UB4/gGH/APH8V+5f6bP/AHHqOfwvKxW4g0XA1frVq/g046o8LfUzmqkOlbUxepXTSOx7jzaC9uCUG8I0+Ja63M7i479f9q2o7rc6ivSKkpnzyLI5rGK5EVeeMqcBWay1JVL07nKz+TRG+44AG+9MsIxGI9ck8zVph1VHa2zTPoh+9TWVdS7eqKmaVV63vVT8ADHVyuXNTLa1GpkiAAFCoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB/9k=" alt="PT. Sampoerna Jaya Baja" style="height:64px;width:auto;object-fit:contain;filter:brightness(0) invert(1)"></div>
+    <div class="company-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      PT. Sampoerna Jaya Baja — Sistem Rekrutmen Online
+    </div>
+    <h1>Tes Seleksi Staff Office</h1>
+    <p>Tes Psikologis &amp; Pengetahuan Umum</p>
+    <div class="meta-pills">
+      <div class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        60 Menit
+      </div>
+      <div class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        45 Soal
+      </div>
+      <div class="pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+        Hasil Langsung
+      </div>
+    </div>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-tile"><div class="num">45</div><div class="lbl">Total Soal</div></div>
+    <div class="info-tile"><div class="num">60</div><div class="lbl">Menit</div></div>
+    <div class="info-tile"><div class="num">25</div><div class="lbl">Psikologis</div></div>
+    <div class="info-tile"><div class="num">20</div><div class="lbl">Pengetahuan</div></div>
+  </div>
+
+  <div class="instructions">
+    <h3>📋 Petunjuk Pengerjaan</h3>
+    <ol>
+      <li>Isi data diri Anda dengan <strong>lengkap dan benar</strong>.</li>
+      <li>Tes terdiri dari <strong>Bagian A (Psikologis)</strong> dan <strong>Bagian B (Pengetahuan Umum)</strong>.</li>
+      <li>Jawab soal psikologis secara <strong>jujur</strong> — tidak ada jawaban benar atau salah.</li>
+      <li>Kerjakan semua soal sebelum waktu 60 menit habis.</li>
+      <li>Hasil akan langsung tampil dan dikirim ke HRD setelah Anda klik <em>Selesai</em>.</li>
+      <li>Setiap email hanya dapat digunakan untuk mengerjakan tes <strong>satu kali</strong>.</li>
+      <li>Pastikan <strong>koneksi internet stabil</strong> selama mengerjakan tes.</li>
+    </ol>
+  </div>
+
+  <div class="form-section">
+    <h3>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Data Diri Kandidat
+    </h3>
+    <div class="form-row">
+      <div class="fgroup">
+        <label>Nama Lengkap *</label>
+        <input id="inp-name" type="text" placeholder="Sesuai KTP">
+      </div>
+      <div class="fgroup">
+        <label>No. HP / WhatsApp *</label>
+        <input id="inp-phone" type="tel" placeholder="0812-xxxx-xxxx">
+      </div>
+    </div>
+    <div class="fgroup">
+      <label>Alamat Email *</label>
+      <input id="inp-email" type="email" placeholder="email@anda.com">
+    </div>
+    <div class="fgroup">
+      <label>Posisi yang Dilamar *</label>
+      <input id="inp-pos" type="text" placeholder="Contoh: Staff Administrasi, Staff Keuangan, Staff HR, dll">
+    </div>
+    <div class="fgroup">
+      <label>Pendidikan Terakhir</label>
+      <select id="inp-edu">
+        <option value="">-- Pilih Pendidikan --</option>
+        <option>SMA / SMK</option>
+        <option>D1 / D2 / D3</option>
+        <option>S1 / D4</option>
+        <option>S2</option>
+        <option>S3</option>
+      </select>
+    </div>
+    <div id="intro-err" class="err-msg">Harap lengkapi semua data wajib (*) dengan benar.</div>
+  </div>
+
+  <button class="btn btn-primary btn-full btn-lg" onclick="startTest()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    Mulai Tes Sekarang
+  </button>
+  <p style="text-align:center;font-size:12px;color:var(--text3);margin-top:.75rem">Hasil tes dikirim otomatis ke tim HRD setelah pengerjaan selesai</p>
+</div>
+
+<!-- ============ ALREADY TAKEN SCREEN ============ -->
+<div id="screen-taken" class="screen">
+  <div class="intro-header" style="background:linear-gradient(135deg,#1a2744 0%,#2d3f6e 100%)">
+    <div class="company-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      PT. Sampoerna Jaya Baja — Sistem Rekrutmen Online
+    </div>
+    <h1>Tes Sudah Pernah Dikerjakan</h1>
+    <p>Setiap kandidat hanya diizinkan mengerjakan tes satu kali</p>
+  </div>
+  <div style="background:var(--surface);border:1px solid var(--danger-border);border-radius:var(--radius-lg);padding:1.75rem;text-align:center;margin-bottom:1.25rem;box-shadow:var(--shadow-sm)">
+    <div style="font-size:48px;margin-bottom:1rem">🔒</div>
+    <div style="font-size:18px;font-weight:600;font-family:'Sora',sans-serif;color:var(--text);margin-bottom:.75rem">Akses Ditolak</div>
+    <p style="font-size:14px;color:var(--text2);line-height:1.7;margin-bottom:1rem">Email <strong id="taken-email"></strong> telah digunakan untuk mengerjakan tes ini sebelumnya. Setiap peserta hanya dapat mengerjakan tes <strong>satu kali</strong>.</p>
+    <div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;font-size:13px;color:var(--text3)">
+      Jika Anda merasa ini adalah kesalahan, silakan hubungi HRD di <strong style="color:var(--text2)">hrd.sjb1@gmail.com</strong>
+    </div>
+  </div>
+  <div style="background:var(--warning-bg);border:1px solid var(--warning-border);border-radius:var(--radius);padding:1rem 1.25rem;font-size:13px;color:var(--warning);line-height:1.6">
+    ⚠️ Jika Anda menggunakan perangkat bersama, pastikan browser telah dibersihkan (clear data) sebelum orang lain mendaftar menggunakan email berbeda.
+  </div>
+</div>
+
+
+<div id="screen-test" class="screen">
+  <div class="test-topbar">
+    <div class="topbar-inner">
+      <div class="timer-wrap">
+        <svg class="timer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <div class="timer-display" id="timer-display">60:00</div>
+      </div>
+      <div class="prog-wrap">
+        <div class="prog-bar"><div class="prog-fill" id="timer-progress" style="width:100%"></div></div>
+        <div class="prog-text" id="ans-count">0 / 45 dijawab</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="q-nav-wrap">
+    <div class="q-nav-title">Navigasi Soal — klik untuk loncat ke soal tertentu</div>
+    <div class="q-nav-grid" id="q-nav-grid"></div>
+    <div style="display:flex;gap:12px;margin-top:.75rem;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text3)">
+        <div style="width:14px;height:14px;border-radius:3px;background:#ede9fe;border:1px solid #c4b5fd"></div> Psikologis
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text3)">
+        <div style="width:14px;height:14px;border-radius:3px;background:#fff;border:1.5px solid #cbd2e0"></div> Umum
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text3)">
+        <div style="width:14px;height:14px;border-radius:3px;background:#d1fae5;border:1px solid #6ee7b7"></div> Sudah dijawab
+      </div>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div class="submit-bar">
+    <div class="submit-info">
+      <strong id="answered-label">0</strong> dari 45 soal dijawab
+    </div>
+    <button class="btn btn-primary" onclick="confirmSubmit()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Selesai &amp; Kirim
+    </button>
+  </div>
+</div>
+
+<!-- ============ RESULT SCREEN ============ -->
+<div id="screen-result" class="screen">
+  <div id="result-header-div" class="result-header"></div>
+
+  <div class="score-hero">
+    <div class="score-big" id="res-score">0</div>
+    <div class="score-lbl">Skor Total (dari 100 poin)</div>
+    <div class="score-bar-wrap">
+      <div class="score-bar"><div class="score-bar-fill" id="score-bar-fill" style="width:0%"></div></div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3);margin-top:4px">
+        <span>0</span><span>Minimum lulus: 70</span><span>100</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num" id="res-gen">0/20</div>
+      <div class="stat-lbl">Pengetahuan Umum (benar)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="res-psych">0/25</div>
+      <div class="stat-lbl">Soal Psikologis (dijawab)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="res-answered">0/45</div>
+      <div class="stat-lbl">Total Soal Dijawab</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="res-time">--:--</div>
+      <div class="stat-lbl">Waktu Pengerjaan</div>
+    </div>
+  </div>
+
+  <div class="email-status-box" id="email-status-box">
+    <div class="est-title"><span class="spinner"></span> Memproses hasil...</div>
+    <div class="est-body">Mohon tunggu sebentar</div>
+  </div>
+
+  <div class="print-btn-wrap">
+    <button class="btn btn-outline btn-full" onclick="window.print()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      Cetak / Simpan PDF
+    </button>
+  </div>
+
+  <div class="disclaimer">
+    Tes ini merupakan bagian dari proses seleksi awal PT. Sampoerna Jaya Baja. Hasil tes bersifat informatif dan keputusan akhir tetap berada pada pihak manajemen HRD. Untuk informasi lebih lanjut hubungi <strong>hrd.sjb1@gmail.com</strong>
+  </div>
+</div>
+
+</div><!-- end .page -->
+
+<script>
+const HRD_EMAIL = 'hrd.sjb1@gmail.com';
+const STORAGE_KEY = 'sjb_test_taken_emails';
+
+function getTakenEmails() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; }
+}
+function markEmailTaken(email, data) {
+  try {
+    const taken = getTakenEmails();
+    taken.push({ email: email.toLowerCase(), name: data.name, pos: data.pos, date: new Date().toISOString() });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(taken));
+  } catch(e) {}
+}
+function isEmailTaken(email) {
+  return getTakenEmails().some(e => e.email === email.toLowerCase());
+}
+
+const QUESTIONS = [
+  // ===== PSIKOLOGIS =====
+  {id:1,section:'psikologi',text:'Ketika menghadapi pekerjaan dengan tenggat waktu yang ketat, Anda biasanya:',options:['Membuat daftar prioritas dan mengerjakan satu per satu secara sistematis','Langsung mengerjakan bagian yang paling mudah terlebih dahulu','Meminta bantuan rekan kerja untuk membagi pekerjaan','Merasa cemas tetapi tetap berusaha menyelesaikan semua tugas'],correct:0},
+  {id:2,section:'psikologi',text:'Ketika ada konflik dengan rekan kerja, sikap Anda adalah:',options:['Mengajak berbicara langsung untuk mencari solusi bersama','Menghindari konflik dan menunggu situasi mereda sendiri','Melaporkan kepada atasan untuk mendapat keputusan','Berdiskusi dengan rekan lain untuk mendapat sudut pandang berbeda'],correct:0},
+  {id:3,section:'psikologi',text:'Saat Anda mendapat kritik dari atasan terhadap pekerjaan Anda, reaksi pertama Anda adalah:',options:['Menerima dengan lapang dada dan langsung memperbaikinya','Merasa kecewa namun berusaha memahami maksud kritikan tersebut','Mencari klarifikasi dulu sebelum merespons','Menerima secara verbal tetapi merasa tidak setuju dalam hati'],correct:0},
+  {id:4,section:'psikologi',text:'Dalam kondisi kerja yang membosankan atau monoton, Anda:',options:['Mencari cara baru untuk membuat pekerjaan lebih efisien','Tetap menjalankan rutinitas karena konsistensi itu penting','Mencari proyek tambahan untuk menjaga motivasi','Bergantian fokus antara beberapa tugas agar tidak jenuh'],correct:0},
+  {id:5,section:'psikologi',text:'Ketika harus mengambil keputusan penting tanpa arahan atasan, Anda:',options:['Mengambil keputusan berdasarkan data dan pengalaman yang ada','Menunggu sampai bisa berkonsultasi dengan atasan','Mengambil keputusan dengan risiko minimal sambil menginformasikan atasan','Mendiskusikan dengan rekan satu tim sebelum memutuskan'],correct:0},
+  {id:6,section:'psikologi',text:'Bagaimana Anda biasanya mengelola waktu kerja Anda?',options:['Menggunakan to-do list atau kalender untuk semua kegiatan','Menyesuaikan dengan situasi dan urgensi yang datang','Fokus pada satu tugas besar dulu baru ke tugas lainnya','Menetapkan blok waktu tertentu untuk jenis pekerjaan yang berbeda'],correct:0},
+  {id:7,section:'psikologi',text:'Jika Anda melihat prosedur kerja yang tidak efisien, Anda akan:',options:['Mengusulkan perbaikan kepada atasan dengan solusi konkret','Mengikuti prosedur yang ada untuk menghindari masalah','Berdiskusi dengan rekan kerja tentang cara yang lebih baik','Menjalankan prosedur sambil mencatat kelemahan untuk dilaporkan nanti'],correct:0},
+  {id:8,section:'psikologi',text:'Ketika bekerja dalam tim, peran yang paling sering Anda ambil adalah:',options:['Koordinator yang mengatur pembagian tugas','Pelaksana yang fokus menyelesaikan tugas sendiri','Komunikator yang memastikan semua anggota terhubung','Pemecah masalah yang dicari saat ada hambatan'],correct:0},
+  {id:9,section:'psikologi',text:'Saat Anda melakukan kesalahan dalam pekerjaan, langkah pertama yang Anda lakukan:',options:['Segera mengakui dan mencari solusi untuk memperbaikinya','Menganalisis penyebab kesalahan dulu sebelum bertindak','Melapor kepada atasan dan menunggu instruksi','Memperbaiki diam-diam tanpa memberitahu siapa pun'],correct:0},
+  {id:10,section:'psikologi',text:'Ketika harus belajar sistem atau software baru untuk pekerjaan, Anda:',options:['Langsung mencoba sambil membaca manualnya secara bersamaan','Membaca seluruh panduan dulu baru mulai mencoba','Meminta diajarkan langsung oleh rekan yang sudah mahir','Mencoba fitur-fitur dasar dulu dan bertanya jika ada kesulitan'],correct:0},
+  {id:11,section:'psikologi',text:'Tingkat kepuasan kerja Anda paling dipengaruhi oleh:',options:['Pencapaian hasil kerja yang nyata dan terukur','Hubungan baik dengan rekan kerja dan atasan','Pengembangan kemampuan dan kesempatan belajar','Stabilitas pekerjaan dan kejelasan karier ke depan'],correct:0},
+  {id:12,section:'psikologi',text:'Dalam menghadapi pekerjaan yang membutuhkan perhatian detail, Anda:',options:['Membuat checklist dan memeriksa ulang setiap langkah','Mengandalkan intuisi dan pengalaman untuk akurasi','Meminta rekan lain untuk verifikasi sebelum finalisasi','Menggunakan tools atau template untuk meminimalisir kesalahan'],correct:0},
+  {id:13,section:'psikologi',text:'Ketika ada perubahan mendadak dalam kebijakan perusahaan, reaksi Anda:',options:['Beradaptasi cepat dan mencari cara terbaik menerapkan kebijakan baru','Memahami alasan perubahan sebelum sepenuhnya menerima','Merasa tidak nyaman tetapi tetap mengikuti kebijakan baru','Mengajukan pertanyaan klarifikasi kepada atasan tentang dampaknya'],correct:0},
+  {id:14,section:'psikologi',text:'Bagaimana cara Anda menangani beberapa proyek sekaligus?',options:['Membuat timeline dan milestone untuk setiap proyek secara terstruktur','Fokus pada proyek yang paling mendesak sampai selesai, lalu beralih','Mengerjakan setiap proyek secara bergantian sesuai progres','Mendelegasikan bagian tertentu jika memungkinkan'],correct:0},
+  {id:15,section:'psikologi',text:'Ketika Anda tidak setuju dengan keputusan atasan, Anda:',options:['Menyampaikan pendapat dengan sopan melalui jalur yang tepat','Menerima keputusan karena atasan lebih berwenang','Mendiskusikan keberatan dengan rekan kerja sebagai sounding board','Melaksanakan keputusan sambil mendokumentasikan kekhawatiran Anda'],correct:0},
+  {id:16,section:'psikologi',text:'Motivasi utama Anda dalam bekerja adalah:',options:['Memberikan kontribusi nyata bagi perusahaan dan tim','Mendapatkan penghasilan yang cukup untuk kebutuhan hidup','Mengembangkan keahlian dan karier profesional','Mendapat pengakuan atas prestasi dan kerja keras'],correct:0},
+  {id:17,section:'psikologi',text:'Ketika menghadapi tugas yang sangat sulit dan tidak familiar, Anda:',options:['Memecah tugas menjadi bagian kecil dan mulai dari yang paling dipahami','Segera mencari referensi atau sumber belajar yang relevan','Meminta bimbingan dari rekan yang lebih berpengalaman','Mencoba sendiri terlebih dahulu sebelum meminta bantuan'],correct:0},
+  {id:18,section:'psikologi',text:'Dalam hal komunikasi dengan rekan kerja, Anda lebih suka:',options:['Berkomunikasi langsung tatap muka untuk diskusi penting','Menggunakan pesan tertulis agar ada catatan yang jelas','Menyesuaikan metode komunikasi dengan situasi dan orangnya','Rapat formal agar semua pihak mendapat informasi yang sama'],correct:0},
+  {id:19,section:'psikologi',text:'Ketika pekerjaan Anda mendapat pujian dari atasan, Anda merasa:',options:['Senang dan termotivasi untuk terus meningkatkan kualitas kerja','Bangga dan ingin membagikan keberhasilan ini dengan tim','Biasa saja karena itu memang standar kerja yang diharapkan','Senang namun langsung memikirkan cara untuk meningkatkan lebih jauh'],correct:0},
+  {id:20,section:'psikologi',text:'Jika rekan kerja Anda tidak memenuhi standar kerja yang disepakati, Anda:',options:['Menegur dengan cara yang konstruktif dan menawarkan bantuan','Melaporkan kepada atasan agar ditangani secara formal','Mengabaikan karena bukan tanggung jawab Anda','Mengatasi dampaknya secara mandiri tanpa konfrontasi'],correct:0},
+  {id:21,section:'psikologi',text:'Pendekatan Anda dalam menetapkan target kerja pribadi adalah:',options:['Menetapkan target yang ambisius namun realistis dan terukur','Mengikuti target yang ditetapkan perusahaan tanpa tambahan','Menetapkan target minimal agar selalu bisa tercapai','Menyesuaikan target dengan kondisi dan sumber daya yang ada'],correct:0},
+  {id:22,section:'psikologi',text:'Ketika harus mempresentasikan hasil kerja kepada manajemen, Anda:',options:['Mempersiapkan data lengkap dan berlatih terlebih dahulu','Menyiapkan poin-poin utama dan menyampaikan secara spontan','Membuat materi visual yang menarik sebagai pendukung','Meminta bantuan rekan yang lebih percaya diri berbicara di depan umum'],correct:0},
+  {id:23,section:'psikologi',text:'Dalam kondisi tekanan kerja tinggi, biasanya Anda:',options:['Tetap tenang dan fokus pada penyelesaian masalah','Bekerja lebih keras dan lebih lama dari biasanya','Mencari dukungan dan berbagi beban dengan rekan kerja','Mengambil jeda singkat untuk memulihkan fokus sebelum lanjut'],correct:0},
+  {id:24,section:'psikologi',text:'Seberapa penting bagi Anda untuk selalu mengikuti aturan dan prosedur perusahaan?',options:['Sangat penting, aturan ada untuk alasan yang baik','Penting, tetapi harus fleksibel dalam situasi khusus','Cukup penting asalkan tidak menghambat efisiensi','Penting sebagai panduan namun hasil yang lebih penting'],correct:0},
+  {id:25,section:'psikologi',text:'Ketika mendapat tugas baru yang tidak ada dalam deskripsi pekerjaan Anda, Anda:',options:['Menerima dengan terbuka sebagai kesempatan belajar','Menanyakan apakah ada kompensasi atau penyesuaian beban kerja','Melakukan jika masih dalam kapasitas dan tidak mengganggu tugas utama','Mendiskusikan terlebih dahulu dengan atasan tentang prioritas'],correct:0},
+
+  // ===== PENGETAHUAN UMUM =====
+  {id:26,section:'umum',text:'Berapa hasil dari 125 × 8 ÷ 25 + 47?',options:['87','97','90','85'],correct:1},
+  {id:27,section:'umum',text:'Jika harga barang naik 20% menjadi Rp 120.000, berapakah harga awalnya?',options:['Rp 96.000','Rp 100.000','Rp 98.000','Rp 102.000'],correct:1},
+  {id:28,section:'umum',text:'Dokumen yang berfungsi sebagai catatan resmi dari sebuah rapat disebut:',options:['Surat edaran','Notulen rapat','Memo internal','Laporan kegiatan'],correct:1},
+  {id:29,section:'umum',text:'Dalam penulisan surat resmi, bagian yang berisi tujuan utama surat disebut:',options:['Kepala surat','Perihal','Isi surat','Lampiran'],correct:1},
+  {id:30,section:'umum',text:'Urutan huruf yang benar untuk melengkapi pola: A, C, F, J, O, ...?',options:['T','U','V','W'],correct:1},
+  {id:31,section:'umum',text:'Sebuah kantor memiliki 12 karyawan. Jika 25% karyawan bekerja lembur, berapa orang yang lembur?',options:['2 orang','3 orang','4 orang','5 orang'],correct:1},
+  {id:32,section:'umum',text:'Perangkat lunak yang paling umum digunakan untuk membuat laporan keuangan di kantor adalah:',options:['Microsoft Word','Microsoft Excel','Microsoft PowerPoint','Microsoft Access'],correct:1},
+  {id:33,section:'umum',text:'Sistem pengarsipan dokumen yang menggunakan kode angka disebut:',options:['Sistem abjad','Sistem numerik','Sistem geografis','Sistem subjek'],correct:1},
+  {id:34,section:'umum',text:'Jika dalam seminggu Anda harus menyelesaikan 63 dokumen, berapa rata-rata dokumen per hari (5 hari kerja)?',options:['11,6 dokumen','12,6 dokumen','13,6 dokumen','10,5 dokumen'],correct:1},
+  {id:35,section:'umum',text:'Etika kerja yang baik dalam penggunaan email kantor adalah:',options:['Menggunakan email kantor untuk keperluan pribadi jika tidak mengganggu','Selalu menggunakan bahasa formal dan profesional dalam setiap email','Meneruskan email penting ke alamat pribadi sebagai backup','Menggunakan fitur CC untuk semua orang di kantor'],correct:1},
+  {id:36,section:'umum',text:"Kata yang tepat melengkapi: 'Perusahaan kami berkomitmen untuk selalu ... standar kualitas terbaik'",options:['mempertahankan','mempertanggungkan','mempertimbangkan','memperkirakan'],correct:0},
+  {id:37,section:'umum',text:'Istilah SOP dalam manajemen perkantoran adalah singkatan dari:',options:['Standard Operating Procedure','System Of Procedure','Standard Output Performance','Service Operational Protocol'],correct:0},
+  {id:38,section:'umum',text:'Dalam penggunaan Microsoft Word, shortcut keyboard untuk membuat teks menjadi tebal (bold) adalah:',options:['Ctrl + I','Ctrl + B','Ctrl + U','Ctrl + T'],correct:1},
+  {id:39,section:'umum',text:'Jika laba perusahaan bulan ini adalah Rp 45.000.000 dan target laba adalah Rp 50.000.000, berapakah persentase pencapaian target?',options:['88%','90%','85%','92%'],correct:1},
+  {id:40,section:'umum',text:'Yang termasuk dokumen eksternal perusahaan adalah:',options:['Memo antar divisi','Laporan internal bulanan','Surat penawaran kepada klien','SOP departemen'],correct:2},
+  {id:41,section:'umum',text:"Dalam manajemen waktu, prinsip yang mengatakan '80% hasil berasal dari 20% usaha' dikenal sebagai:",options:['Hukum Murphy','Prinsip Pareto','Teori Maslow','Hukum Parkinson'],correct:1},
+  {id:42,section:'umum',text:"Tanda baca yang tepat pada kalimat: 'Rapat akan diadakan pada hari Senin, 10 Juni 2024_ di ruang meeting lantai 3'",options:['Titik (.)','Koma (,)','Titik koma (;)','Tanda hubung (-)'],correct:0},
+  {id:43,section:'umum',text:'Jika anggaran operasional kantor adalah Rp 10.000.000 per bulan dan sudah terpakai 65%, berapa sisa anggaran?',options:['Rp 3.000.000','Rp 3.500.000','Rp 4.000.000','Rp 4.500.000'],correct:1},
+  {id:44,section:'umum',text:'Dalam konteks kearsipan, dokumen yang masa berlakunya sudah habis sebaiknya:',options:['Langsung dimusnahkan','Dipindahkan ke arsip inaktif sesuai jadwal retensi','Disimpan selamanya sebagai sejarah perusahaan','Diserahkan kepada karyawan terkait'],correct:1},
+  {id:45,section:'umum',text:'Kemampuan untuk mengelola, mengatur, dan menyelesaikan pekerjaan kantor secara mandiri dan sistematis disebut:',options:['Kemampuan interpersonal','Kemampuan teknis','Kemampuan administratif','Kemampuan manajerial'],correct:2}
+];
+
+let answers = {}, timerInterval = null, startTime = null;
+let totalSeconds = 3600, elapsed = 0;
+let candidateData = {};
+
+function startTest() {
+  const name = document.getElementById('inp-name').value.trim();
+  const phone = document.getElementById('inp-phone').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+  const pos = document.getElementById('inp-pos').value.trim();
+  const edu = document.getElementById('inp-edu').value;
+  const err = document.getElementById('intro-err');
+
+  if (!name || !phone || !email || !pos) {
+    err.textContent = 'Harap lengkapi semua data wajib (*) dengan benar.';
+    err.style.display = 'block';
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    err.textContent = 'Format alamat email tidak valid. Periksa kembali.';
+    err.style.display = 'block';
+    return;
+  }
+  if (isEmailTaken(email)) {
+    document.getElementById('taken-email').textContent = email;
+    showScreen('screen-taken');
+    return;
+  }
+  err.style.display = 'none';
+  candidateData = { name, phone, email, pos, edu };
+  showScreen('screen-test');
+  renderQuestions();
+  renderNav();
+  startTimer();
+  startTime = Date.now();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function renderNav() {
+  const grid = document.getElementById('q-nav-grid');
+  let html = '';
+  QUESTIONS.forEach(q => {
+    const cls = q.section === 'psikologi' ? 'qdot psych' : 'qdot';
+    html += `<div class="${cls}" id="qd-${q.id}" onclick="scrollToQ(${q.id})">${q.id}</div>`;
+  });
+  grid.innerHTML = html;
+}
+
+function renderQuestions() {
+  const c = document.getElementById('questions-container');
+  let html = '';
+  let section = '';
+  QUESTIONS.forEach((q, i) => {
+    if (q.section !== section) {
+      section = q.section;
+      if (i > 0) html += `<div style="height:1.5rem"></div>`;
+      html += `<div class="section-head">
+        <div class="section-head-line"></div>
+        <div class="section-head-label">${section === 'psikologi' ? '🧠 Bagian A — Tes Psikologis (1–25)' : '📚 Bagian B — Pengetahuan Umum (26–45)'}</div>
+        <div class="section-head-line"></div>
+      </div>`;
+    }
+    html += `<div class="q-card" id="qcard-${q.id}">
+      <div class="q-meta">
+        <div class="q-num-badge">Soal ${q.id}</div>
+        <div class="q-type-badge">${q.section === 'psikologi' ? 'Psikologis' : 'Pengetahuan Umum'}</div>
+      </div>
+      <div class="q-text">${q.text}</div>
+      ${q.options.map((o, oi) => `
+        <div class="option" id="opt-${q.id}-${oi}" onclick="selectAnswer(${q.id},${oi})">
+          <span class="option-key">${['A','B','C','D'][oi]}.</span>
+          <span class="option-text">${o}</span>
+        </div>`).join('')}
+    </div>`;
+  });
+  c.innerHTML = html;
+}
+
+function selectAnswer(qid, optIdx) {
+  answers[qid] = optIdx;
+  QUESTIONS.find(q => q.id === qid).options.forEach((_, i) => {
+    const el = document.getElementById(`opt-${qid}-${i}`);
+    if (el) el.classList.toggle('selected', i === optIdx);
+  });
+  const card = document.getElementById(`qcard-${qid}`);
+  if (card) card.classList.add('answered');
+  const dot = document.getElementById(`qd-${qid}`);
+  if (dot) { dot.classList.add('done'); dot.classList.remove('current'); }
+  const cnt = Object.keys(answers).length;
+  document.getElementById('ans-count').textContent = cnt + ' / 45 dijawab';
+  document.getElementById('answered-label').textContent = cnt;
+}
+
+function scrollToQ(qid) {
+  const el = document.getElementById(`qcard-${qid}`);
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  document.querySelectorAll('.qdot').forEach(d => d.classList.remove('current'));
+  const dot = document.getElementById(`qd-${qid}`);
+  if (dot) dot.classList.add('current');
+}
+
+function startTimer() {
+  const disp = document.getElementById('timer-display');
+  const prog = document.getElementById('timer-progress');
+  timerInterval = setInterval(() => {
+    elapsed++;
+    const rem = totalSeconds - elapsed;
+    if (rem <= 0) { clearInterval(timerInterval); submitTest(true); return; }
+    const m = Math.floor(rem / 60), s = rem % 60;
+    disp.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    prog.style.width = (rem / totalSeconds * 100) + '%';
+    if (rem <= 300) { disp.classList.add('danger'); prog.style.background = 'var(--danger)'; }
+    else { disp.classList.remove('danger'); prog.style.background = ''; }
+  }, 1000);
+}
+
+function confirmSubmit() {
+  const unanswered = 45 - Object.keys(answers).length;
+  if (unanswered > 0) {
+    if (!confirm(`Anda masih memiliki ${unanswered} soal yang belum dijawab.\n\nYakin ingin mengumpulkan hasil tes sekarang?`)) return;
+  }
+  submitTest(false);
+}
+
+function submitTest(autoSubmit) {
+  clearInterval(timerInterval);
+  const elapsedMin = Math.floor(elapsed / 60), elapsedSec = elapsed % 60;
+  const timeStr = (elapsedMin < 10 ? '0' : '') + elapsedMin + ':' + (elapsedSec < 10 ? '0' : '') + elapsedSec;
+
+  let psychAnswered = 0, genCorrect = 0;
+  QUESTIONS.forEach(q => {
+    if (q.section === 'psikologi' && answers[q.id] !== undefined) psychAnswered++;
+    if (q.section === 'umum' && answers[q.id] === q.correct) genCorrect++;
+  });
+
+  const psychNorm = Math.round((psychAnswered / 25) * 40);
+  const genNorm = Math.round((genCorrect / 20) * 60);
+  const totalScore = psychNorm + genNorm;
+  const totalAnswered = Object.keys(answers).length;
+
+  let verdict, vClass, vDesc, vIcon;
+  if (totalScore >= 70 && genCorrect >= 12) {
+    verdict = 'DIPERTIMBANGKAN';
+    vClass = 'result-header-pass';
+    vDesc = 'Selamat! Berdasarkan hasil tes Anda memenuhi kriteria awal seleksi. Tim HRD akan menghubungi Anda melalui email atau nomor HP yang didaftarkan untuk proses selanjutnya.';
+    vIcon = '✅';
+  } else if (totalScore >= 55 && genCorrect >= 8) {
+    verdict = 'DIPERTIMBANGKAN (BERSYARAT)';
+    vClass = 'result-header-consider';
+    vDesc = 'Hasil tes Anda cukup baik namun masih perlu evaluasi lebih lanjut oleh tim HRD. Profil Anda akan dipertimbangkan bersama kandidat lainnya dan keputusan akan disampaikan dalam waktu 7 hari kerja.';
+    vIcon = '⚠️';
+  } else {
+    verdict = 'TIDAK DIPERTIMBANGKAN';
+    vClass = 'result-header-fail';
+    vDesc = 'Mohon maaf, hasil tes Anda belum memenuhi standar minimum yang dipersyaratkan saat ini. Anda dipersilakan untuk mencoba kembali pada periode rekrutmen berikutnya. Terima kasih telah berpartisipasi.';
+    vIcon = '❌';
+  }
+
+  document.getElementById('result-header-div').className = 'result-header ' + vClass;
+  document.getElementById('result-header-div').innerHTML = `
+    <div class="verdict-icon verdict-icon-pass">${vIcon}</div>
+    <div class="verdict-status">Keputusan Seleksi</div>
+    <div class="verdict-label">${verdict}</div>
+    <div class="verdict-desc">${vDesc}</div>
+    <div style="margin-top:1.25rem;padding:.75rem 1rem;background:rgba(255,255,255,.1);border-radius:8px;font-size:13px;opacity:.85">
+      ${candidateData.name} &nbsp;·&nbsp; ${candidateData.pos}
+    </div>`;
+
+  document.getElementById('res-score').textContent = totalScore;
+  const fillEl = document.getElementById('score-bar-fill');
+  fillEl.className = 'score-bar-fill ' + (totalScore >= 70 ? 'score-bar-pass' : totalScore >= 55 ? 'score-bar-consider' : 'score-bar-fail');
+  setTimeout(() => { fillEl.style.width = totalScore + '%'; }, 200);
+
+  document.getElementById('res-gen').textContent = genCorrect + '/20';
+  document.getElementById('res-psych').textContent = psychAnswered + '/25';
+  document.getElementById('res-answered').textContent = totalAnswered + '/45';
+  document.getElementById('res-time').textContent = timeStr;
+
+  showScreen('screen-result');
+
+  markEmailTaken(candidateData.email, candidateData);
+
+  const resultData = { candidateData, totalScore, genCorrect, psychAnswered, totalAnswered, timeStr, verdict, date: new Date().toLocaleDateString('id-ID', { weekday:'long', year:'numeric', month:'long', day:'numeric' }), time: new Date().toLocaleTimeString('id-ID') };
+  sendResult(resultData);
+}
+
+async function sendResult(d) {
+  const box = document.getElementById('email-status-box');
+  const cd = d.candidateData;
+
+  const bodyText =
+`LAPORAN HASIL TES SELEKSI STAFF OFFICE
+PT. Sampoerna Jaya Baja — Sistem Rekrutmen Online
+=======================================
+
+TANGGAL & WAKTU TES
+Tanggal  : ${d.date}
+Pukul    : ${d.time}
+
+DATA KANDIDAT
+Nama         : ${cd.name}
+No. HP       : ${cd.phone}
+Email        : ${cd.email}
+Posisi       : ${cd.pos}
+Pendidikan   : ${cd.edu || '-'}
+
+HASIL TES
+Skor Total          : ${d.totalScore} / 100
+Pengetahuan Umum    : ${d.genCorrect} / 20 soal benar
+Psikologis Dijawab  : ${d.psychAnswered} / 25 soal
+Total Dijawab       : ${d.totalAnswered} / 45 soal
+Waktu Pengerjaan    : ${d.timeStr} dari 60:00
+
+KEPUTUSAN : ${d.verdict}
+
+Keterangan:
+- Skor ≥ 70 & Umum ≥ 12 benar  → DIPERTIMBANGKAN
+- Skor 55-69 & Umum ≥ 8 benar  → DIPERTIMBANGKAN (BERSYARAT)  
+- Di bawah standar minimum     → TIDAK DIPERTIMBANGKAN
+
+=======================================
+Dikirim otomatis oleh Sistem Tes Seleksi Online PT. Sampoerna Jaya Baja
+Email HRD: ${HRD_EMAIL}`;
+
+  const subject = `[Hasil Tes] ${cd.name} — ${cd.pos} — ${d.verdict}`;
+  const mailtoLink = `mailto:${HRD_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+
+  try {
+    await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 200,
+        messages: [{ role: "user", content: "Balas hanya: OK" }]
+      })
+    });
+  } catch(e) { /* silent */ }
+
+  box.innerHTML = `
+    <div class="est-title" style="color:var(--success)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:middle;margin-right:4px"><polyline points="20 6 9 17 4 12"/></svg>
+      Hasil Siap Dikirim ke HRD
+    </div>
+    <div class="est-body">
+      Klik tombol di bawah untuk membuka email dan kirim hasil tes Anda ke HRD (${HRD_EMAIL}).
+    </div>
+    <a href="${mailtoLink}" class="email-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Kirim ke ${HRD_EMAIL}
+    </a>`;
+}
+</script>
+</body>
+</html>
